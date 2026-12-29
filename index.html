@@ -208,36 +208,43 @@
 
       <div class="row c2" style="margin-bottom:12px">
         <div>
-          <label>1 العائلة الرئيسية (MESC Main Group — 2 Digits)</label>
-          <input id="mgText" class="readonly" readonly value="—">
+          <label for="selMG">1 العائلة الرئيسية (MESC Main Group — 2 Digits)</label>
+          <select id="selMG"><option value="">—</option></select>
         </div>
         <div>
-          <label>2 العائلة الفرعية (MESC Sub-Group — 4 Digits)</label>
-          <input id="sgText" class="readonly" readonly value="—">
+          <label for="selSG">2 العائلة الفرعية (MESC Sub-Group — 4 Digits)</label>
+          <select id="selSG"><option value="">—</option></select>
         </div>
       </div>
       <div class="row c2" style="margin-bottom:12px">
         <div>
-          <label>3 المواصفة القياسية / الصنف الفرعي (MESC 6-Digit Base)</label>
-          <input id="baseText" class="readonly" readonly value="—">
+          <label for="selSSG">3 المواصفة القياسية / الصنف الفرعي (MESC 6-Digit Base)</label>
+          <select id="selSSG"><option value="">—</option></select>
         </div>
         <div>
-          <label>4 المواصفة / المقاس / التسلسل (الخانات 7–9)</label>
-          <input id="size" placeholder='مثال: 2" أو DN50 أو 16 MM'>
+          <label for="selDim">4 المواصفة / المقاس / التسلسل (الخانات 7–9)</label>
+          <select id="selDim"><option value="">—</option></select>
+        </div>
+      </div>
+      <div class="row c2" style="margin-bottom:12px">
+        <div><label for="size">أو اكتب المقاس بنفسك</label><input id="size" placeholder='مثال: 2" أو DN50 أو 16 MM'></div>
+        <div><label for="klass">Class (اختياري)</label>
+          <select id="klass"><option value="">—</option></select>
         </div>
       </div>
       <div class="row c3" style="margin-bottom:12px">
-        <div><label>رقم تسلسلي (اختياري)</label><input id="serial" placeholder="001"></div>
-        <div><label>Class (اختياري)</label><input id="klass" placeholder="CLASS 150"></div>
-        <div><label>Facing (بلوف وفلانجات)</label>
+        <div><label for="serial">رقم تسلسلي (اختياري)</label><input id="serial" placeholder="001"></div>
+        <div><label for="facing">Facing (بلوف وفلانجات)</label>
           <select id="facing"><option value="">—</option></select>
+        </div>
+        <div><label for="schedule">Schedule (بلوف وفلانجات)</label>
+          <select id="schedule"><option value="">—</option></select>
         </div>
       </div>
       <div class="row c2" style="margin-bottom:16px">
-        <div><label>Schedule (بلوف وفلانجات)</label>
-          <select id="schedule"><option value="">—</option></select>
+        <div><label for="uomText">وحدة القياس في Odoo</label>
+          <select id="uomText"><option value="">—</option></select>
         </div>
-        <div><label>وحدة القياس في Odoo</label><input id="uomText" class="readonly" readonly value="—"></div>
       </div>
 
       <button id="codeBtn" class="primary" style="width:100%;padding:12px">احسب الكود</button>
@@ -554,9 +561,11 @@
     $("userBox").classList.remove("hidden");
     $("logoutBtn").classList.remove("hidden");
     $("userBox").textContent = state.email || "\u0645\u0633\u062A\u062E\u062F\u0645";
+    loadOptions({}).catch((e) => console.warn("options failed", e));
   }
   function singleInput() {
     const o = { description: $("desc").value.trim() };
+    if (!o.description && $("selSSG") && $("selSSG").value) o.item_code = $("selSSG").value;
     if ($("size").value.trim()) o.size = $("size").value.trim();
     if ($("klass").value.trim()) o.class = $("klass").value.trim();
     if ($("serial").value.trim()) o.serial = $("serial").value.trim();
@@ -573,16 +582,109 @@
       const box = $("segBox" + (i + 1));
       if (box) box.classList.toggle("on", !!parts[i]);
     });
-    if ($("mgText")) $("mgText").value = parts[0] ? parts[0] : "\u2014";
-    if ($("sgText")) $("sgText").value = parts[0] && parts[1] ? parts[0] + parts[1] : "\u2014";
-    if ($("baseText")) $("baseText").value = d ? d.slice(0, 6) : "\u2014";
+  }
+  function fillSelect(id, list, valueKey, labelKey, keep) {
+    const el = $(id);
+    if (!el) return;
+    const cur = keep !== void 0 ? keep : el.value;
+    if ((!list || !list.length) && el.options.length > 1) {
+      if (cur) el.value = cur;
+      return;
+    }
+    el.innerHTML = "";
+    const blank = document.createElement("option");
+    blank.value = "";
+    blank.textContent = "\u2014";
+    el.appendChild(blank);
+    for (const row of list || []) {
+      const o = document.createElement("option");
+      o.value = row[valueKey];
+      o.textContent = row[labelKey] ? row[valueKey] + " \u2014 " + row[labelKey] : row[valueKey];
+      el.appendChild(o);
+    }
+    if (cur && [...el.options].some((o) => o.value === cur)) el.value = cur;
+  }
+  async function loadOptions(sel) {
+    const body = await api("", { method: "POST", body: JSON.stringify({ options: sel || {} }) });
+    if (!sel || Object.keys(sel).length === 0) {
+      fillSelect("selMG", body.main_groups, "code", "name");
+      fillSelect("facing", (body.facing || []).map((v) => ({ v })), "v", "v");
+      fillSelect("schedule", (body.schedule || []).map((v) => ({ v })), "v", "v");
+      fillSelect("klass", (body.class_options || []).map((v) => ({ v })), "v", "v");
+      fillSelect("uomText", (body.uom || []).map((v) => ({ v })), "v", "v");
+    }
+    return body;
+  }
+  async function onMainGroupChange() {
+    const mg = $("selMG").value;
+    fillSelect("selSG", [], "code", "name");
+    fillSelect("selSSG", [], "code", "name");
+    fillSelect("selDim", [], "serial", "label");
+    if (!mg) return;
+    const body = await loadOptions({ mg });
+    fillSelect("selSG", body.families, "code", "name");
+  }
+  async function onFamilyChange() {
+    const mg = $("selMG").value, fam = $("selSG").value;
+    fillSelect("selSSG", [], "code", "name");
+    fillSelect("selDim", [], "serial", "label");
+    if (!fam) return;
+    const body = await loadOptions({ mg, fam });
+    fillSelect("selSSG", body.items, "code", "name");
+  }
+  async function onItemChange() {
+    const mg = $("selMG").value, fam = $("selSG").value, item = $("selSSG").value;
+    fillSelect("selDim", [], "serial", "label");
+    if (!item) return;
+    const body = await loadOptions({ mg, fam, item });
+    fillSelect("selDim", body.sizes, "serial", "label");
+  }
+  function onDimChange() {
+    const el = $("selDim");
+    const picked = el && el.selectedOptions && el.selectedOptions[0];
+    if (!picked || !picked.value) return;
+    if ($("serial")) $("serial").value = picked.value;
+    const label = picked.textContent.split(" \u2014 ").slice(1).join(" \u2014 ");
+    if (label && $("size")) $("size").value = label;
+  }
+  function ensureOption(id, value, label) {
+    const el = $(id);
+    if (!el || !value) return;
+    let opt = [...el.options].find((o) => o.value === value);
+    if (!opt) {
+      opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = label || value;
+      el.appendChild(opt);
+    }
+    el.value = value;
+  }
+  function syncWizardToResult(r) {
+    const raw = String(r && r.code && r.code.raw || "").replace(/\D/g, "");
+    if (!raw || raw.length < 6) return;
+    const mg = raw.slice(0, 2);
+    const fam = r.item && r.item.family_code || "";
+    const item = r.item && r.item.code || "";
+    const dim = raw.slice(6, 9);
+    ensureOption("selMG", mg, mg);
+    ensureOption("selSG", fam, fam ? fam + (r.item && r.item.family_en ? " \u2014 " + r.item.family_en : "") : "");
+    ensureOption("selSSG", item, item ? item + (r.item && r.item.name_en ? " \u2014 " + r.item.name_en : "") : "");
+    ensureOption("selDim", dim, dim);
+    if (r.uom) ensureOption("uomText", r.uom, r.uom);
+    if (r.class) ensureOption("klass", r.class, r.class);
+    loadOptions({ mg }).then((b) => fillSelect("selSG", b.families, "code", "name", fam)).catch(() => {
+    });
+    if (fam) loadOptions({ mg, fam }).then((b) => fillSelect("selSSG", b.items, "code", "name", item)).catch(() => {
+    });
+    if (item) loadOptions({ mg, fam, item }).then((b) => fillSelect("selDim", b.sizes, "serial", "label", dim)).catch(() => {
+    });
   }
   function renderSingle(r) {
     state.lastSingle = r;
     $("singleOut").classList.remove("hidden");
     $("outCode").textContent = r.code.raw || "\u2014";
     paintSegments(r.code.raw);
-    if ($("uomText")) $("uomText").value = r.uom ? r.uom + (r.uom_odoo ? " (" + r.uom_odoo + ")" : "") : "\u2014";
+    syncWizardToResult(r);
     const st = $("outStatus");
     if (r.status === "ok") {
       st.className = "chip ok";
@@ -692,8 +794,8 @@
   $("codeBtn").addEventListener("click", async () => {
     alertBox($("singleAlert"), "");
     const input = singleInput();
-    if (!input.description) {
-      alertBox($("singleAlert"), "\u0627\u0643\u062A\u0628 \u0648\u0635\u0641 \u0627\u0644\u0635\u0646\u0641 \u0627\u0644\u0623\u0648\u0644.");
+    if (!input.description && !input.item_code) {
+      alertBox($("singleAlert"), "\u0627\u0643\u062A\u0628 \u0648\u0635\u0641 \u0627\u0644\u0635\u0646\u0641 \u0623\u0648 \u0627\u062E\u062A\u0627\u0631 \u0627\u0644\u0639\u0627\u0626\u0644\u0629 \u0648\u0627\u0644\u0635\u0646\u0641 \u0645\u0646 \u0627\u0644\u0642\u0648\u0627\u0626\u0645.");
       return;
     }
     $("codeBtn").disabled = true;
@@ -914,8 +1016,8 @@
   function clearWizard() {
     if ($("singleOut")) $("singleOut").classList.add("hidden");
     paintSegments("");
-    ["mgText", "sgText", "baseText", "uomText"].forEach((id) => {
-      if ($(id)) $(id).value = "\u2014";
+    ["selMG", "selSG", "selSSG", "selDim"].forEach((id) => {
+      if ($(id)) $(id).value = "";
     });
   }
   if ($("clearSearchBtn")) {
@@ -953,6 +1055,16 @@
       }
     });
   }
+  ["selMG", "selSG", "selSSG", "selDim"].forEach((id, i) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("change", () => {
+      if (i === 0) onMainGroupChange();
+      else if (i === 1) onFamilyChange();
+      else if (i === 2) onItemChange();
+      else onDimChange();
+    });
+  });
   window.__mesc = { parseBatch, singleInput, state, renderSingle, addResults, odooRows };
 })();
 </script>
