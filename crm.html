@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5c6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CRM">
+<title>CRM — إدارة العملاء والفرص</title>
+
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgo=">
+<style>
+:root{
+  --ink:#12232b; --ink2:#4a5f68; --line:#dfe6e9; --bg:#f4f7f8; --card:#ffffff;
+  --brand:#0b5c6b; --brand2:#0e7d90; --gold:#c8a24a; --ok:#1f7a4d; --warn:#a8641a; --bad:#a83232;
+  --r:14px; --sh:0 1px 2px rgba(16,40,48,.06),0 6px 18px rgba(16,40,48,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI","Tahoma",-apple-system,"Noto Naskh Arabic",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;
+  padding-bottom:calc(70px + env(safe-area-inset-bottom));}
+a{color:var(--brand2);text-decoration:none}
+header.top{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
+header.top h1{font-size:17px;margin:0;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .back{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;
+  padding:6px 10px;font-size:15px;font-family:inherit;cursor:pointer}
+header.top .dot{width:8px;height:8px;border-radius:50%;background:#8fd6a0;flex:none;opacity:.9}
+header.top .dot.off{background:#f0b46a}
+header.top .dot.wait{background:#e0e0e0}
+header.top .logo{width:30px;height:30px;border-radius:8px;background:var(--gold);color:#12232b;
+  display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+main{padding:12px 12px 24px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:10px;box-shadow:var(--sh)}
+.card h3{margin:0 0 6px;font-size:15px;font-weight:600}
+.muted{color:var(--ink2);font-size:13px}
+.tiny{font-size:12px;color:var(--ink2)}
+.row{display:flex;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef3f5;color:var(--ink2);border:1px solid var(--line)}
+.pill.b{background:#e7f3f5;color:#0b5c6b;border-color:#c9e2e7}
+.pill.g{background:#e9f5ee;color:var(--ok);border-color:#c9e6d6}
+.pill.w{background:#fdf2e4;color:var(--warn);border-color:#f0ddc2}
+.pill.r{background:#fbeaea;color:var(--bad);border-color:#efcccc}
+.pill.n{background:#f1f2f4;color:#6b7a82}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 12px;box-shadow:var(--sh)}
+.kpi .v{font-size:20px;font-weight:700;letter-spacing:-.3px}
+.kpi .l{font-size:12px;color:var(--ink2);margin-top:2px}
+.kpi .s{font-size:11px;color:#7b8c94;margin-top:3px}
+.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:10px 12px;margin-bottom:8px;box-shadow:var(--sh);color:inherit}
+.item:active{background:#f0f5f6}
+.item .n{font-weight:600;font-size:15px}
+.item .m{font-size:12.5px;color:var(--ink2);margin-top:1px}
+.avatar{width:38px;height:38px;border-radius:10px;background:#e7f3f5;color:#0b5c6b;
+  display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+input,select,textarea,button{font-family:inherit;font-size:15px}
+input[type=text],input[type=search],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(14,125,144,.12)}
+label.f{display:block;font-size:12.5px;color:var(--ink2);margin:8px 0 3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px;cursor:pointer;font-weight:600}
+.btn.p{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.g{background:#e9f5ee;color:var(--ok);border-color:#c9e6d6}
+.btn.d{background:#fbeaea;color:var(--bad);border-color:#efcccc}
+.btn.sm{padding:6px 10px;font-size:13px;font-weight:500}
+.btn:active{transform:translateY(1px)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:11px;color:#7b8c94}
+nav.tabs a.on{color:var(--brand);font-weight:700}
+nav.tabs .ic{font-size:17px;line-height:1}
+.hd{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px}
+.hd h2{font-size:15px;margin:0;font-weight:700}
+.hd .c{font-size:12px;color:var(--ink2)}
+.hero{background:linear-gradient(135deg,#0b5c6b,#0e7d90);color:#fff;border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.hero .v{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.hero .l{font-size:12.5px;opacity:.85}
+.hero .grid3 .kpi{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);box-shadow:none;color:#fff}
+.hero .kpi .l{color:rgba(255,255,255,.8)}
+.bar{height:9px;border-radius:99px;background:#eef3f5;overflow:hidden}
+.bar > i{display:block;height:100%;background:var(--brand2);border-radius:99px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th,table.t td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.t th{color:var(--ink2);font-weight:600;font-size:12px}
+.empty{text-align:center;padding:26px 12px;color:var(--ink2)}
+.empty .big{font-size:30px;margin-bottom:6px}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(10,25,32,.45);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .panel{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 8px;font-size:16px}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#12232b;color:#fff;
+  padding:9px 15px;border-radius:999px;font-size:13px;z-index:80;opacity:0;transition:.25s;pointer-events:none;max-width:88vw;text-align:center}
+.toast.on{opacity:1}
+.banner{background:#fdf2e4;border:1px solid #f0ddc2;color:#7a4a12;border-radius:12px;padding:9px 11px;font-size:13px;margin-bottom:10px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}
+.dl dt{color:var(--ink2);font-size:12.5px}
+.dl dd{margin:0;word-break:break-word}
+.stage{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:9px;box-shadow:var(--sh)}
+.stage .sh{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px}
+.stage .st{font-size:11.5px;color:var(--ink2);font-weight:400}
+.opp{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:7px;background:#fbfdfd}
+.opp .t{font-weight:600;font-size:13.5px}
+.opp .m{font-size:11.5px;color:var(--ink2)}
+.opp .val{font-weight:700;font-size:13px;color:var(--brand)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{flex:1;border:0;background:#fff;padding:8px;font-size:13px;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--brand);color:#fff;font-weight:600}
+.flag{font-size:11px;padding:1px 6px;border-radius:6px;background:#fbeaea;color:var(--bad);border:1px solid #efcccc;display:inline-block;margin:2px 2px 0 0}
+.flag.o{background:#fdf2e4;color:var(--warn);border-color:#f0ddc2}
+.flag.b{background:#e7f3f5;color:#0b5c6b;border-color:#c9e2e7}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+summary{cursor:pointer;font-size:13px;color:var(--brand2);font-weight:600}
+@media(min-width:640px){ .grid2{grid-template-columns:1fr 1fr} }
+@media print{ nav.tabs,header.top .back{display:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">BD</div>
+  <span class="dot" id="dot" title="حالة الاتصال"></span>
+  <h1 id="ttl">CRM</h1>
+  <button class="back" id="btnBack" style="display:none" onclick="history.back()">رجوع</button>
+</header>
+<main id="app"></main>
+<nav class="tabs" id="tabs">
+  <a href="#/home" data-t="home"><span class="ic">◧</span><span>اللوحة</span></a>
+  <a href="#/pipeline" data-t="pipeline"><span class="ic">◈</span><span>الفرص</span></a>
+  <a href="#/contacts" data-t="contacts"><span class="ic">☰</span><span>الأسماء</span></a>
+  <a href="#/companies" data-t="companies"><span class="ic">▤</span><span>الشركات</span></a>
+  <a href="#/more" data-t="more"><span class="ic">⋯</span><span>المزيد</span></a>
+</nav>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ الاتصال بـ Supabase ============ */
+const SB = {url:'https://lmyzftkmojngwqhgkcvx.supabase.co', key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxteXpmdGttb2puZ3dxaGdrY3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NTQ0MzgsImV4cCI6MjExNDAzMDQzOH0.tkC0gWYCVScGHAChxTN9NTDnQpJs8ht9rnjlAlKP5hk', schema:'crm'};
+const SKEY='crm.session.v1', CKEY='crm.cache.v1', QKEY='crm.queue.v1', LKEY='crm.lastsync';
+let SESS=null, ONLINE=false;
+let DB = {contacts:[],companies:[],opportunities:[],dismissed:[],meta:{}};
+let COMPS={}, CONTACTS_BY_COMPANY={};
+
+const STAGES = [
+  {id:'lead', ar:'تم التعريف',   p:10},
+  {id:'qual', ar:'تأهيل',        p:25},
+  {id:'prop', ar:'عرض فني/مالي', p:50},
+  {id:'neg',  ar:'تفاوض',        p:75},
+  {id:'won',  ar:'فوز',          p:100},
+  {id:'lost', ar:'خسارة',        p:0}
+];
+const STAGE = Object.fromEntries(STAGES.map(s=>[s.id,s]));
+const ROUTES = {
+  client:        {ar:'عميل',              c:'g', d:'يشتري من BGC أو يطرح مناقصات تنفيذ'},
+  supply:        {ar:'توريد',             c:'b', d:'BGC يشتري منه معدات أو خدمات'},
+  subcontractor: {ar:'مقاول باطن',        c:'w', d:'مقاول عام يمكن أن يشغّل BGC تحته'},
+  alliance:      {ar:'تحالف على مناقصة',  c:'b', d:'شريك تنفيذ أو تحالف على حزمة أعمال'},
+  agency:        {ar:'وكالة / تمثيل',     c:'w', d:'مصنّع أجنبي يمكن تمثيله في مصر'},
+  none:          {ar:'لا مسار',           c:'n', d:'نشاط بعيد عن أعمال BGC'},
+  unverified:    {ar:'يحتاج تحقق',        c:'r', d:'بيانات الشيت لا تحدد النشاط'}
+};
+const FLAGS = {
+  phone_zero_restored:{ar:'صفر مُستعاد', c:'b', h:'الرقم كان مخزّناً كرقم ففقد الصفر — أُعيد الصفر فقط'},
+  phone_foreign_format:{ar:'تنسيق دولي', c:'o', h:'مكتوب بصيغة دولية في الملف — لم نغيّر أي رقم'},
+  no_phone:{ar:'بدون تليفون', c:'', h:'الخلية كانت "-"'},
+  phone2_same:{ar:'تليفون 2 مكرر', c:'o', h:'نفس الرقم في الخانتين — أُخفي الثاني'},
+  no_email:{ar:'بدون إيميل', c:'', h:'الخلية كانت "-" فتُركت فارغة'},
+  email_invalid:{ar:'إيميل غير صالح', c:'', h:'الصيغة ناقصة — لم نخمّن النطاق'},
+  email_fixed:{ar:'إيميل مُصحّح', c:'b', h:'أُزيلت بادئة غريبة قبل العنوان'},
+  no_title:{ar:'بدون مسمى', c:'o', h:''},
+  dup_email:{ar:'إيميل مكرر', c:'', h:'نفس الإيميل في أكثر من سجل'},
+  dup_person:{ar:'اسم مكرر', c:'', h:'نفس الاسم في نفس الشركة'}
+};
+
+/* ============ أدوات ============ */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function norm(s){
+  return String(s==null?'':s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/\s+/g,' ').trim();
+}
+function digits(s){ return String(s==null?'':s).replace(/\D/g,''); }
+function money(n){ if(n==null||isNaN(n)) return '—'; return new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n)+' ج.م'; }
+function moneyShort(n){
+  if(!n) return '0';
+  if(n>=1e6) return (n/1e6).toFixed(n>=1e7?0:1)+'M';
+  if(n>=1e3) return Math.round(n/1e3)+'K';
+  return String(n);
+}
+function todayISO(){ const d=new Date(); return d.toISOString().slice(0,10); }
+function fmtD(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
+function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._x); t._x=setTimeout(()=>t.classList.remove('on'),2400); }
+function go(h){ if(location.hash===h){ render(); } else location.hash=h; }
+
+/* ============ الجلسة ============ */
+function loadSession(){ try{ SESS=JSON.parse(localStorage.getItem(SKEY)||'null'); }catch(e){ SESS=null; } }
+function saveSession(){ if(SESS) localStorage.setItem(SKEY,JSON.stringify(SESS)); else localStorage.removeItem(SKEY); }
+function uid(){ return SESS && SESS.user ? SESS.user.id : null; }
+function userEmail(){ return SESS && SESS.user ? SESS.user.email : ''; }
+async function authPost(path, body, token){
+  const r=await fetch(SB.url+'/auth/v1/'+path,{method:'POST',
+    headers:{'apikey':SB.key,'Authorization':'Bearer '+(token||SB.key),'Content-Type':'application/json'},
+    body:JSON.stringify(body||{})});
+  const txt=await r.text(); let j={};
+  try{ j=JSON.parse(txt); }catch(e){}
+  if(!r.ok) throw new Error(j.error_description||j.msg||j.message||('auth '+r.status));
+  return j;
+}
+async function signIn(email,password){
+  const j=await authPost('token?grant_type=password',{email:email,password:password});
+  SESS={access_token:j.access_token, refresh_token:j.refresh_token, user:j.user, at:Date.now()};
+  saveSession();
+  return j.user;
+}
+async function refreshSession(){
+  if(!SESS||!SESS.refresh_token) throw new Error('no session');
+  const j=await authPost('token?grant_type=refresh_token',{refresh_token:SESS.refresh_token});
+  SESS={access_token:j.access_token, refresh_token:j.refresh_token||SESS.refresh_token, user:j.user||SESS.user, at:Date.now()};
+  saveSession();
+}
+async function signOut(){
+  try{ await authPost('logout',{},SESS.access_token); }catch(e){}
+  SESS=null; saveSession();
+  try{ localStorage.removeItem(CKEY); localStorage.removeItem(QKEY); }catch(e){}
+  DB={contacts:[],companies:[],opportunities:[],dismissed:[],meta:{}}; index();
+  go('#/login');
+}
+
+/* ============ REST ============ */
+async function rest(path, opt){
+  opt=opt||{};
+  const h={'apikey':SB.key,'Authorization':'Bearer '+((SESS&&SESS.access_token)||SB.key),
+           'Accept-Profile':SB.schema,'Content-Profile':SB.schema,'Content-Type':'application/json'};
+  if(opt.prefer) h['Prefer']=opt.prefer;
+  let r;
+  try{
+    r=await fetch(SB.url+'/rest/v1/'+path,{method:opt.method||'GET',headers:h,
+      body:opt.body!==undefined?JSON.stringify(opt.body):undefined});
+  }catch(e){ const err=new Error('network'); err.network=true; throw err; }
+  if(r.status===401 && SESS && SESS.refresh_token && !opt._retry){
+    await refreshSession();
+    return rest(path,Object.assign({},opt,{_retry:true}));
+  }
+  if(!r.ok){ const t=await r.text(); throw new Error('http '+r.status+' '+t.slice(0,160)); }
+  return r;
+}
+
+/* ============ الصفوف <-> الشكل المحلي ============ */
+function mapContact(r){
+  return {id:r.id,name:r.name,title:r.title||'',company:r.company||'',companyRaw:r.company_raw||'',
+    phone1:r.phone1||'',phone2:r.phone2||'',email:r.email||'',emailRaw:r.email_raw||'',
+    src:r.src||'',flags:r.flags||[],notes:r.notes||'',tags:r.tags||[],
+    followUp:r.follow_up||'',dupOf:r.dup_of||'',createdAt:''};
+}
+function rowContact(c){
+  return {user_id:uid(),id:c.id,name:c.name,title:c.title||null,company:c.company||null,
+    company_raw:c.companyRaw||null,phone1:c.phone1||null,phone2:c.phone2||null,
+    email:c.email||null,email_raw:c.emailRaw||null,src:c.src||null,
+    flags:c.flags||[],notes:c.notes||null,tags:c.tags||[],follow_up:c.followUp||null,dup_of:c.dupOf||null};
+}
+function mapCompany(r){
+  return {id:r.id,name:r.name,sector:r.sector||'غير محدد',activity:r.activity||'',route:r.route||'unverified',
+    conf:r.conf||'u',why:r.why||'',domain:r.domain||'',raw:r.raw||'',n:r.n||0,edited:!!r.edited};
+}
+function rowCompany(k){
+  return {user_id:uid(),id:k.id,name:k.name,sector:k.sector,activity:k.activity,route:k.route,
+    conf:k.conf,why:k.why,domain:k.domain||null,raw:k.raw||null,n:k.n||0,edited:!!k.edited};
+}
+function mapOpp(r){
+  return {id:r.id,title:r.title,company:r.company||'',contactId:r.contact_id||'',
+    value:r.value==null?0:Number(r.value),stage:r.stage||'lead',prob:r.prob,
+    nextStep:r.next_step||'',nextDate:r.next_date||'',notes:r.notes||'',
+    createdAt:r.created_at||'',closedAt:r.closed_at||'',history:r.history||[],demo:!!r.demo};
+}
+function rowOpp(o){
+  return {user_id:uid(),id:o.id,title:o.title,company:o.company||null,contact_id:o.contactId||null,
+    value:o.value==null?0:o.value,stage:o.stage,prob:(o.prob==null?null:o.prob),next_step:o.nextStep||null,
+    next_date:o.nextDate||null,notes:o.notes||null,created_at:o.createdAt||todayISO(),
+    closed_at:o.closedAt||null,history:o.history||[],demo:!!o.demo};
+}
+
+/* ============ القراءة والكتابة ============ */
+function saveCache(){
+  try{ localStorage.setItem(CKEY,JSON.stringify({contacts:DB.contacts,companies:DB.companies,
+    opportunities:DB.opportunities,meta:DB.meta,at:Date.now()})); }catch(e){}
+}
+function loadCache(){
+  try{
+    const j=JSON.parse(localStorage.getItem(CKEY)||'null');
+    if(j&&j.contacts){ DB.contacts=j.contacts; DB.companies=j.companies||[]; DB.opportunities=j.opportunities||[]; DB.meta=j.meta||{}; }
+  }catch(e){}
+}
+function save(){ saveCache(); }
+
+async function pull(quiet){
+  if(!SESS) return;
+  try{
+    const [c,k,o]=await Promise.all([
+      rest('contacts?select=*&order=id').then(r=>r.json()),
+      rest('companies?select=*&order=id').then(r=>r.json()),
+      rest('opportunities?select=*&order=id').then(r=>r.json())
+    ]);
+    DB.contacts=c.map(mapContact); DB.companies=k.map(mapCompany); DB.opportunities=o.map(mapOpp);
+    index(); saveCache(); ONLINE=true;
+    localStorage.setItem(LKEY,new Date().toISOString());
+    if(!quiet) render(); else updateBadge();
+  }catch(e){
+    ONLINE=false;
+    if(!quiet) toast('تعذّر التحديث — بتقرا من النسخة المحلية');
+    render();
+  }
+}
+
+function loadQueue(){ try{ return JSON.parse(localStorage.getItem(QKEY)||'[]'); }catch(e){ return []; } }
+function saveQueue(q){ try{ localStorage.setItem(QKEY,JSON.stringify(q)); }catch(e){} }
+function enqueue(op){
+  const q=loadQueue(); q.push(op); saveQueue(q);
+  updateBadge();
+  flush();
+}
+let flushing=false;
+async function flush(){
+  if(flushing||!SESS) return;
+  flushing=true;
+  try{
+    for(;;){
+      let q=loadQueue();
+      if(!q.length) break;
+      const op=q[0];
+      try{
+        await applyOp(op);
+        q=loadQueue(); q.shift(); saveQueue(q); ONLINE=true;
+      }catch(e){
+        ONLINE=false;
+        if(e && e.network) break;
+        q=loadQueue(); if(!q.length) break;
+        q[0].tries=(q[0].tries||0)+1;
+        if(q[0].tries>=3){ q.shift(); saveQueue(q); continue; }
+        saveQueue(q); break;
+      }
+    }
+  } finally { flushing=false; updateBadge(); }
+}
+async function applyOp(op){
+  if(op.t==='contact') return rest('contacts?on_conflict=user_id,id',{method:'POST',body:[op.row],prefer:'resolution=merge-duplicates,return=minimal'});
+  if(op.t==='company') return rest('companies?on_conflict=user_id,id',{method:'POST',body:[op.row],prefer:'resolution=merge-duplicates,return=minimal'});
+  if(op.t==='opp')     return rest('opportunities?on_conflict=user_id,id',{method:'POST',body:[op.row],prefer:'resolution=merge-duplicates,return=minimal'});
+  if(op.t==='delopp')  return rest('opportunities?id=eq.'+encodeURIComponent(op.id),{method:'DELETE'});
+  if(op.t==='deldemo') return rest('opportunities?demo=eq.true',{method:'DELETE'});
+  if(op.t==='bulk')    return rest(op.table+'?on_conflict=user_id,id',{method:'POST',body:op.rows,prefer:'resolution=merge-duplicates,return=minimal'});
+  if(op.t==='follow')  return rest('follow_ups',{method:'POST',body:[op.row],prefer:'return=minimal'});
+  return null;
+}
+function syncContact(c){ enqueue({t:'contact',row:rowContact(c)}); }
+function syncCompany(k){ enqueue({t:'company',row:rowCompany(k)}); }
+function syncOpp(o){ enqueue({t:'opp',row:rowOpp(o)}); }
+
+function index(){
+  COMPS={}; CONTACTS_BY_COMPANY={}; DB.contactsById={};
+  (DB.companies||[]).forEach(c=>COMPS[c.name]=c);
+  (DB.contacts||[]).forEach(c=>{ (CONTACTS_BY_COMPANY[c.company]=CONTACTS_BY_COMPANY[c.company]||[]).push(c); DB.contactsById[c.id]=c; });
+}
+function compOf(name){ return COMPS[name] || {name:name,sector:'غير محدد',activity:'',route:'unverified',conf:'u',why:'',n:(CONTACTS_BY_COMPANY[name]||[]).length}; }
+function oppsOf(companyName){ return (DB.opportunities||[]).filter(o=>o.company===companyName); }
+function probOf(o){ if(o.prob!=null && o.prob!=='') return +o.prob; return (STAGE[o.stage]||{p:0}).p; }
+
+/* ============ الإقلاع ============ */
+async function boot(){
+  loadSession(); loadCache(); index();
+  window.addEventListener('hashchange',render);
+  window.addEventListener('online',()=>{ flush().then(()=>pull(true)); });
+  render();
+  if(SESS){
+    await flush();
+    await pull(true);
+    render();
+  }
+  setTimeout(checkDue,1500);
+}
+
+/* ============ الإحصاءات ============ */
+function stats(){
+  const O=DB.opportunities||[];
+  const open=O.filter(o=>o.stage!=='won'&&o.stage!=='lost');
+  const won=O.filter(o=>o.stage==='won'), lost=O.filter(o=>o.stage==='lost');
+  const openValue=open.reduce((s,o)=>s+(+o.value||0),0);
+  const weighted=open.reduce((s,o)=>s+(+o.value||0)*(probOf(o)/100),0);
+  const wonValue=won.reduce((s,o)=>s+(+o.value||0),0);
+  const closed=won.length+lost.length;
+  const winRate = closed? won.length/closed*100 : null;
+  const avgDeal = won.length? wonValue/won.length : null;
+  const cycles = won.map(o=>o.closedAt&&o.createdAt? daysBetween(o.createdAt,o.closedAt):null).filter(x=>x!=null&&x>=0);
+  const avgCycle = cycles.length? cycles.reduce((a,b)=>a+b,0)/cycles.length : null;
+  const reached = s => O.filter(o=>(o.history||[{stage:o.stage}]).some(h=>h.stage===s));
+  const funnel = STAGES.map(s=>({...s, n: reached(s.id).length, v: reached(s.id).reduce((a,o)=>a+(+o.value||0),0)}));
+  const conv = STAGES.slice(0,5).map((s,i)=>({from:s.ar,to:STAGES[i+1].ar,a:funnel[i].n,b:funnel[i+1].n,
+    pct:(funnel[i+1].n!=null && funnel[i].n>0)? funnel[i+1].n/funnel[i].n*100 : null}));
+  const due=(DB.contacts||[]).filter(c=>c.followUp && c.followUp<=todayISO());
+  const missingData=(DB.contacts||[]).filter(c=>c.flags&&(c.flags.includes('no_email')||c.flags.includes('no_phone')||c.flags.includes('email_invalid')));
+  return {O,open,won,lost,openValue,weighted,wonValue,winRate,avgDeal,avgCycle,funnel,conv,due,missingData,closed};
+}
+/* ============ التوجيه ============ */
+const UI={q:'',f:'all',comp:'',limit:60,pq:'',pr:'all',ps:'',pq2:'',limit2:60};
+function route(){ const h=(location.hash||'#/home').slice(2); const i=h.indexOf('/'); return i<0?{p:h||'home',a:''}:{p:h.slice(0,i),a:h.slice(i+1)}; }
+function setTitle(t,back){ $('#ttl').textContent=t; $('#btnBack').style.display=back?'block':'none'; }
+function setTab(p){ document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===p)); }
+function updateBadge(){
+  const d=$('#dot'); if(!d) return;
+  const q=loadQueue().length;
+  d.className='dot'+(q?' wait':(ONLINE?'':' off'));
+  d.title = q? (q+' تعديل مستني الرفع') : (ONLINE?'متصل':'محلي — بدون اتصال');
+}
+function render(){
+  updateBadge();
+  if(!SESS){ vLogin(); setTab(''); return; }
+  const {p,a}=route();
+  const map={home:vHome,pipeline:vPipeline,contacts:vContacts,contact:vContact,companies:vCompanies,company:vCompany,kpi:vKpi,more:vMore,review:vReview};
+  (map[p]||vHome)(a);
+  setTab(p);
+  window.scrollTo(0,0);
+  updateBadge();
+}
+
+/* ============ الدخول ============ */
+function vLogin(){
+  setTitle('تسجيل الدخول',false);
+  $('#app').innerHTML=`
+  <div class="card" style="margin-top:18px">
+    <div style="text-align:center;margin-bottom:6px">
+      <div class="avatar" style="margin:0 auto 8px;width:52px;height:52px;font-size:18px;background:#0b5c6b;color:#fff">BD</div>
+      <div style="font-weight:700;font-size:17px">CRM — إدارة العملاء والفرص</div>
+      <div class="tiny">سجّل دخولك لتشوف بياناتك على الموبايل واللابتوب</div>
+    </div>
+    <label class="f">الإيميل</label>
+    <input type="email" id="li_email" autocomplete="username" inputmode="email" dir="ltr">
+    <label class="f">الباسورد</label>
+    <input type="password" id="li_pass" autocomplete="current-password">
+    <button class="btn p" id="loginBtn" style="width:100%;margin-top:14px" onclick="doLogin()">دخول</button>
+    <div class="tiny" id="li_err" style="color:var(--bad);margin-top:8px;min-height:18px"></div>
+    <div class="tiny" style="margin-top:6px">مفيش حساب؟ الحساب بيتعمل من عند مالك المشروع.</div>
+  </div>`;
+}
+async function doLogin(){
+  const em=$('#li_email').value.trim(), pw=$('#li_pass').value;
+  const err=$('#li_err'); err.textContent='';
+  if(!em||!pw){ err.textContent='اكتب الإيميل والباسورد'; return; }
+  const btn=$('#loginBtn'); if(btn){ btn.disabled=true; btn.textContent='بيدخل…'; }
+  try{
+    await signIn(em,pw);
+    await flush();
+    await pull(true);
+    go('#/home'); render();
+  }catch(e){
+    err.textContent = /invalid|credentials/i.test(e.message)? 'الإيميل أو الباسورد غلط' : ('تعذّر الدخول: '+e.message);
+  }finally{ if(btn){ btn.disabled=false; btn.textContent='دخول'; } }
+}
+
+/* ============ اللوحة ============ */
+function vHome(){
+  setTitle('لوحة القيادة',false);
+  const s=stats();
+  const due=(DB.contacts||[]).filter(c=>c.followUp).sort((x,y)=>x.followUp<y.followUp?-1:1).slice(0,5);
+  const overdue=(DB.contacts||[]).filter(c=>c.followUp&&c.followUp<todayISO()).length;
+  const flagsNo=DB.contacts.filter(c=>c.flags&&(c.flags.includes('no_email')||c.flags.includes('no_phone')||c.flags.includes('email_invalid'))).length;
+  $('#app').innerHTML=`
+  <div class="hero">
+    <div class="l">القيمة المرجّحة للفرص المفتوحة</div>
+    <div class="v">${money(s.weighted)}</div>
+    <div class="l" style="margin-bottom:10px">${s.open.length} فرصة مفتوحة بقيمة ${money(s.openValue)}</div>
+    <div class="grid3">
+      <div class="kpi"><div class="v" style="font-size:16px">${s.won.length}/${s.closed}</div><div class="l">فوز/مغلق</div></div>
+      <div class="kpi"><div class="v" style="font-size:16px">${s.winRate==null?'—':Math.round(s.winRate)+'%'}</div><div class="l">معدل الفوز</div></div>
+      <div class="kpi"><div class="v" style="font-size:16px">${s.avgDeal==null?'—':moneyShort(s.avgDeal)}</div><div class="l">متوسط الصفقة</div></div>
+    </div>
+  </div>
+  ${DB.contacts.length===0?`<div class="banner">لا توجد بيانات على هذا الجهاز. من «المزيد» استورد نسخة JSON، أو افتح النسخة المدمجة بالبيانات.</div>`:''}
+  ${flagsNo?`<div class="banner">${flagsNo} سجل فيه بيانات ناقصة (إيميل أو تليفون). <a href="#/contacts">راجعها</a></div>`:''}
+  <div class="grid2">
+    <a class="kpi" href="#/contacts"><div class="v">${DB.contacts.length}</div><div class="l">جهة اتصال</div><div class="s">في ${DB.companies.length} شركة</div></a>
+    <a class="kpi" href="#/companies"><div class="v">${DB.companies.filter(c=>c.route==='client').length}</div><div class="l">شركة عميلة محتملة</div><div class="s">من إجمالي ${DB.companies.length}</div></a>
+  </div>
+  <div class="hd"><h2>متابعات قادمة</h2><span class="c">${overdue?overdue+' متأخرة':''}</span></div>
+  ${due.length?due.map(c=>`<a class="item" href="#/contact/${c.id}">
+      <div class="row between"><div><div class="n">${esc(c.name)}</div><div class="m">${esc(c.company)} · ${esc(c.title||'')}</div></div>
+      <span class="pill ${c.followUp<todayISO()?'r':'w'}">${fmtD(c.followUp)}</span></div></a>`).join('')
+    :`<div class="card empty"><div class="big">◷</div>لا متابعات مجدولة. افتح أي سجل وحدّد تاريخ المتابعة.</div>`}
+  <div class="hd"><h2>أقرب خطوة</h2></div>
+  <div class="card">
+    <div class="row wrap" style="gap:8px">
+      <a class="btn sm" href="#/pipeline">فرصة جديدة</a>
+      <a class="btn sm" href="#/contacts">بحث عن اسم</a>
+      <a class="btn sm" href="#/kpi">مؤشرات الأداء</a>
+    </div>
+  </div>`;
+}
+
+/* ============ جهات الاتصال ============ */
+function contactRow(c){
+  const ini=(c.name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('');
+  const cp=compOf(c.company);
+  return `<a class="item" href="#/contact/${c.id}">
+    <div class="row">
+      <div class="avatar">${esc(ini)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="n">${esc(c.name)}</div>
+        <div class="m">${esc(c.title||'بدون مسمى')} · ${esc(c.company)}</div>
+        <div class="m" style="margin-top:3px">
+          <span class="pill ${ROUTES[cp.route]?ROUTES[cp.route].c:'n'}" style="font-size:11px">${ROUTES[cp.route]?ROUTES[cp.route].ar:'—'}</span>
+          ${c.phone1?`<span class="tiny" dir="ltr">${esc(c.phone1)}</span>`:''}
+        </div>
+      </div>
+    </div></a>`;
+}
+function filteredContacts(){
+  const q=norm(UI.q), qd=digits(UI.q);
+  let list=DB.contacts;
+  if(UI.comp) list=list.filter(c=>c.company===UI.comp);
+  if(UI.f==='follow') list=list.filter(c=>c.followUp);
+  if(UI.f==='missing') list=list.filter(c=>c.flags&&(c.flags.includes('no_email')||c.flags.includes('no_phone')||c.flags.includes('email_invalid')));
+  if(UI.f==='dup') list=list.filter(c=>c.flags&&(c.flags.includes('dup_email')||c.flags.includes('dup_person')));
+  if(q||qd){
+    list=list.filter(c=>{
+      const hay=norm([c.name,c.company,c.title,c.email,c.notes].join(' '));
+      return (q && hay.includes(q)) || (qd.length>=4 && digits(c.phone1+c.phone2).includes(qd));
+    });
+  }
+  return list;
+}
+function vContacts(){
+  setTitle('جهات الاتصال',false);
+  $('#app').innerHTML=`
+  <input type="search" id="q" placeholder="ابحث بالاسم، الشركة، المسمى، الإيميل أو رقم التليفون" value="${esc(UI.q)}" oninput="UI.q=this.value;UI.limit=60;paintContacts()">
+  <div class="chips" style="margin-top:8px">
+    ${[['all','الكل'],['follow','له متابعة'],['missing','بيانات ناقصة'],['dup','مكرر']].map(([k,t])=>`<button class="chip ${UI.f===k?'on':''}" onclick="UI.f='${k}';vContacts()">${t}</button>`).join('')}
+    <button class="chip ${UI.comp?'on':''}" onclick="pickCompany()">${UI.comp?esc(UI.comp):'كل الشركات'} ▾</button>
+  </div>
+  <div class="row between" style="margin:6px 2px 8px"><span class="tiny" id="cnt"></span>${UI.comp?`<button class="btn sm" onclick="UI.comp='';vContacts()">إلغاء فلتر الشركة</button>`:''}</div>
+  <div id="clist2"></div>
+  <div id="cmore"></div>`;
+  paintContacts();
+}
+function paintContacts(){
+  const list=filteredContacts();
+  const shown=list.slice(0,UI.limit);
+  const box=$('#clist2'); if(!box) return;
+  box.innerHTML = shown.length?shown.map(contactRow).join(''):'<div class="card empty"><div class="big">⌕</div>لا نتائج مطابقة</div>';
+  const cnt=$('#cnt'); if(cnt) cnt.textContent=list.length+' نتيجة';
+  const more=$('#cmore');
+  if(more) more.innerHTML = list.length>shown.length?`<button class="btn" style="width:100%" onclick="UI.limit+=60;paintContacts()">عرض المزيد (${list.length-shown.length})</button>`:'';
+}
+function pickCompany(){
+  const list=DB.companies.slice().sort((a,b)=>b.n-a.n);
+  openSheet(`<h3>اختر شركة</h3>
+    <input type="search" id="cq" placeholder="ابحث في الشركات" oninput="filterCompPick(this.value)" style="margin-bottom:8px">
+    <div id="clist">${list.map(c=>`<button class="item" style="width:100%;text-align:right" data-name="${esc(c.name)}" onclick="pickComp(this)">
+      <div class="row between"><span>${esc(c.name)}</span><span class="pill">${c.n}</span></div></button>`).join('')}</div>`);
+}
+function pickComp(el){ UI.comp=el.getAttribute('data-name'); closeSheet(); vContacts(); }
+function filterCompPick(v){
+  const q=norm(v); const box=$('#clist'); if(!box) return;
+  box.querySelectorAll('button').forEach(b=>{ b.style.display = norm(b.textContent).includes(q)?'':'none'; });
+}
+
+/* ============ سجل جهة الاتصال ============ */
+function vContact(id){
+  const c=DB.contactsById[id];
+  if(!c){ $('#app').innerHTML='<div class="card empty">السجل غير موجود</div>'; setTitle('سجل',true); return; }
+  setTitle(c.name,true);
+  const cp=compOf(c.company);
+  const dups=(c.dupOf||'').split(',').filter(Boolean).map(x=>DB.contactsById[x]).filter(Boolean);
+  const opps=oppsOf(c.company);
+  $('#app').innerHTML=`
+  <div class="card">
+    <div class="row">
+      <div class="avatar" style="width:46px;height:46px;font-size:16px">${esc((c.name||'?').split(/\s+/).slice(0,2).map(w=>w[0]).join(''))}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:700;font-size:17px">${esc(c.name)}</div>
+        <div class="muted">${esc(c.title||'بدون مسمى وظيفي')}</div>
+        <a href="#/company/${encodeURIComponent(c.company)}" class="pill b" style="margin-top:4px;display:inline-block">${esc(c.company)}</a>
+      </div>
+    </div>
+    <div class="row wrap" style="gap:8px;margin-top:10px">
+      ${c.tel1?`<a class="btn sm" href="tel:${esc(c.tel1)}">اتصال</a>`:''}
+      ${c.email?`<a class="btn sm" href="mailto:${esc(c.email)}">إيميل</a>`:''}
+      ${c.tel1?`<a class="btn sm" href="https://wa.me/${esc(digits(c.tel1))}" target="_blank" rel="noopener">واتساب</a>`:''}
+      ${c.tel1?`<button class="btn sm" onclick="copyTxt('${esc(c.phone1)}')">نسخ الرقم</button>`:''}
+    </div>
+  </div>
+  <div class="card">
+    <dl class="dl">
+      <dt>التليفون 1</dt><dd>${c.phone1?'<span dir="ltr">'+esc(c.phone1)+'</span>':'<span class="muted">—</span>'}</dd>
+      ${c.phone2?`<dt>التليفون 2</dt><dd><span dir="ltr">${esc(c.phone2)}</span></dd>`:''}
+      <dt>الإيميل</dt><dd>${c.email?'<span dir="ltr">'+esc(c.email)+'</span>':'<span class="muted">—</span>'}</dd>
+      ${c.emailRaw?`<dt>كما في الملف</dt><dd class="tiny"><span dir="ltr">${esc(c.emailRaw)}</span></dd>`:''}
+      <dt>المتابعة</dt><dd>${c.followUp?fmtD(c.followUp):'<span class="muted">غير مجدولة</span>'}</dd>
+      <dt>المصدر</dt><dd class="tiny"><span dir="ltr">${esc(c.id)} · ${esc(c.src||'14_Contacts')}</span></dd>
+    </dl>
+    ${(c.flags||[]).length?`<div style="margin-top:8px">${c.flags.map(f=>FLAGS[f]?`<span class="flag ${FLAGS[f].c}" title="${esc(FLAGS[f].h)}">${FLAGS[f].ar}</span>`:'').join('')}</div>`:''}
+    ${dups.length?`<div class="tiny" style="margin-top:8px">سجلات مرتبطة: ${dups.map(d=>`<a href="#/contact/${d.id}">${esc(d.name)} (${esc(d.title||'—')})</a>`).join(' · ')}</div>`:''}
+  </div>
+  <div class="card">
+    <h3>المتابعة والملاحظات</h3>
+    <label class="f">تاريخ المتابعة القادمة</label>
+    <input type="date" id="fu" value="${esc(c.followUp||'')}">
+    <label class="f">ملاحظات</label>
+    <textarea id="nt" rows="3" placeholder="آخر تواصل، ما اتُّفق عليه، الخطوة القادمة">${esc(c.notes||'')}</textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="btn p" onclick="saveFollow('${c.id}')">حفظ</button>
+      ${c.followUp?`<button class="btn sm" onclick="clearFollow('${c.id}')">إلغاء المتابعة</button>`:''}
+    </div>
+  </div>
+  <details class="card"><summary>تعديل بيانات السجل</summary>
+    <div style="margin-top:8px">
+      <label class="f">الاسم</label><input type="text" id="e_name" value="${esc(c.name)}">
+      <label class="f">المسمى الوظيفي</label><input type="text" id="e_title" value="${esc(c.title||'')}">
+      <label class="f">الشركة</label><input type="text" id="e_company" value="${esc(c.company)}" list="cols">
+      <datalist id="cols">${DB.companies.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>
+      <label class="f">تليفون 1</label><input type="tel" id="e_p1" value="${esc(c.phone1||'')}">
+      <label class="f">تليفون 2</label><input type="tel" id="e_p2" value="${esc(c.phone2||'')}">
+      <label class="f">إيميل</label><input type="email" id="e_em" value="${esc(c.email||'')}">
+      <div class="row" style="margin-top:10px"><button class="btn p" onclick="saveContact('${c.id}')">حفظ التعديلات</button></div>
+      <div class="tiny" style="margin-top:6px">التعديل يبقى على جهازك فقط.</div>
+    </div>
+  </details>
+  <div class="hd"><h2>فرص هذه الشركة</h2><span class="c">${opps.length}</span></div>
+  ${opps.length?opps.map(oppCard).join(''):`<div class="card empty">لا فرص مسجلة. <a href="#/pipeline">أضف فرصة</a></div>`}`;
+}
+function saveFollow(id){
+  const c=DB.contactsById[id]; if(!c) return;
+  c.followUp=$('#fu').value; c.notes=$('#nt').value.trim();
+  save(); syncContact(c);
+  if(c.followUp) enqueue({t:'follow',row:{user_id:uid(),contact_id:id,due_date:c.followUp,note:c.notes||null}});
+  toast('تم الحفظ'); vContact(id);
+}
+function clearFollow(id){ const c=DB.contactsById[id]; if(!c) return; c.followUp=''; save(); syncContact(c); vContact(id); }
+function saveContact(id){
+  const c=DB.contactsById[id]; if(!c) return;
+  c.name=$('#e_name').value.trim()||c.name;
+  c.title=$('#e_title').value.trim();
+  const nc=$('#e_company').value.trim();
+  if(nc && nc!==c.company){
+    c.company=nc;
+    if(!COMPS[nc]){
+      const k={id:'K'+Math.random().toString(36).slice(2,6),name:nc,sector:'غير محدد',activity:'',route:'unverified',conf:'u',why:'أُضيفت يدوياً',domain:'',raw:'',n:0,edited:true};
+      DB.companies.push(k); COMPS[nc]=k; syncCompany(k);
+    }
+  }
+  c.phone1=$('#e_p1').value.trim(); c.tel1=digits(c.phone1);
+  c.phone2=$('#e_p2').value.trim(); c.tel2=digits(c.phone2);
+  c.email=$('#e_em').value.trim();
+  index(); save(); syncContact(c); toast('تم حفظ البيانات'); vContact(id);
+}
+function copyTxt(t){ navigator.clipboard? navigator.clipboard.writeText(t).then(()=>toast('تم النسخ'),()=>toast('تعذّر النسخ')) : toast('النسخ غير متاح'); }
+/* ============ الشركات ============ */
+function vCompanies(){
+  setTitle('الشركات',false);
+  const q=norm(UI.pq);
+  let list=DB.companies.slice();
+  if(UI.pr!=='all') list=list.filter(c=>c.route===UI.pr);
+  if(UI.ps) list=list.filter(c=>c.sector===UI.ps);
+  if(q) list=list.filter(c=>norm(c.name+' '+c.sector+' '+c.activity).includes(q));
+  list.sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'ar'));
+  const sectors=[...new Set(DB.companies.map(c=>c.sector))].sort();
+  $('#app').innerHTML=`
+  <input type="search" placeholder="ابحث باسم الشركة أو النشاط" value="${esc(UI.pq)}" oninput="UI.pq=this.value;vCompanies()">
+  <div class="chips" style="margin-top:8px">
+    <button class="chip ${UI.pr==='all'?'on':''}" onclick="UI.pr='all';vCompanies()">الكل ${DB.companies.length}</button>
+    ${Object.keys(ROUTES).map(r=>`<button class="chip ${UI.pr===r?'on':''}" onclick="UI.pr='${r}';vCompanies()">${ROUTES[r].ar} ${DB.companies.filter(c=>c.route===r).length}</button>`).join('')}
+  </div>
+  <select onchange="UI.ps=this.value;vCompanies()" style="margin:4px 0 10px">
+    <option value="">كل القطاعات</option>
+    ${sectors.map(s=>`<option ${UI.ps===s?'selected':''}>${esc(s)}</option>`).join('')}
+  </select>
+  <div class="tiny" style="margin:0 2px 8px">${list.length} شركة</div>
+  ${list.map(c=>`<a class="item" href="#/company/${encodeURIComponent(c.name)}">
+    <div class="row between">
+      <div style="min-width:0">
+        <div class="n">${esc(c.name)}</div>
+        <div class="m">${esc(c.sector)}${c.activity?' · '+esc(c.activity):''}</div>
+      </div>
+      <div style="text-align:left;flex:none">
+        <span class="pill ${ROUTES[c.route]?ROUTES[c.route].c:'n'}">${ROUTES[c.route]?ROUTES[c.route].ar:'—'}</span>
+        <div class="tiny" style="margin-top:4px">${c.n} جهة</div>
+      </div>
+    </div></a>`).join('')||'<div class="card empty">لا نتائج</div>'}`;
+}
+function vCompany(nameEnc){
+  const name=decodeURIComponent(nameEnc||'');
+  const cp=compOf(name);
+  const list=CONTACTS_BY_COMPANY[name]||[];
+  setTitle(name,true);
+  const opps=oppsOf(name);
+  $('#app').innerHTML=`
+  <div class="card">
+    <div class="row between">
+      <div style="font-weight:700;font-size:17px">${esc(name)}</div>
+      <span class="pill ${ROUTES[cp.route]?ROUTES[cp.route].c:'n'}">${ROUTES[cp.route]?ROUTES[cp.route].ar:'—'}</span>
+    </div>
+    ${cp.raw?`<div class="tiny">الاسم في الملف: ${esc(cp.raw)}</div>`:''}
+    <dl class="dl" style="margin-top:8px">
+      <dt>القطاع</dt><dd>${esc(cp.sector||'غير محدد')}</dd>
+      <dt>النشاط</dt><dd>${esc(cp.activity||'—')}</dd>
+      <dt>مسار التعاون</dt><dd>${esc(ROUTES[cp.route]?ROUTES[cp.route].d:'—')}</dd>
+      <dt>الثقة</dt><dd>${cp.conf==='h'?'مرتفعة (اسم/نطاق واضح)':cp.conf==='m'?'متوسطة (دليل من الشيت)':'غير مؤكد — يحتاج تحقق'}</dd>
+      ${cp.domain?`<dt>النطاق</dt><dd class="tiny">${esc(cp.domain)}</dd>`:''}
+      <dt>جهات الاتصال</dt><dd>${list.length}</dd>
+    </dl>
+    ${cp.why?`<div class="tiny" style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px">${esc(cp.why)}</div>`:''}
+    ${cp.conf==='u'?`<div class="banner" style="margin:8px 0 0">تصنيف هذه الشركة غير مؤكد — الشيت لا يحوي ما يحدد نشاطها. عدّله من الأسفل.</div>`:''}
+  </div>
+  <details class="card"><summary>تعديل تصنيف الشركة</summary>
+    <div style="margin-top:8px">
+      <label class="f">القطاع</label><input type="text" id="k_sector" value="${esc(cp.sector||'')}" list="secs">
+      <datalist id="secs">${[...new Set(DB.companies.map(c=>c.sector))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist>
+      <label class="f">النشاط</label><input type="text" id="k_activity" value="${esc(cp.activity||'')}">
+      <label class="f">مسار التعاون مع BGC</label>
+      <select id="k_route">${Object.keys(ROUTES).map(r=>`<option value="${r}" ${cp.route===r?'selected':''}>${ROUTES[r].ar}</option>`).join('')}</select>
+      <label class="f">سبب التصنيف</label><textarea id="k_why" rows="2">${esc(cp.why||'')}</textarea>
+      <input type="hidden" id="k_name" value="${esc(name)}">
+      <button class="btn p" style="margin-top:10px" onclick="saveCompany($('#k_name').value)">حفظ</button>
+    </div>
+  </details>
+  <div class="hd"><h2>جهات الاتصال</h2><span class="c">${list.length}</span></div>
+  ${list.length?list.map(contactRow).join(''):'<div class="card empty">لا جهات اتصال</div>'}
+  <div class="hd"><h2>الفرص</h2><span class="c">${opps.length}</span></div>
+  ${opps.length?opps.map(oppCard).join(''):`<div class="card empty">لا فرص مسجلة على هذه الشركة</div>`}`;
+}
+function saveCompany(name){
+  let cp=COMPS[name];
+  if(!cp){ cp={id:'K'+Math.random().toString(36).slice(2,6),name:name,n:0,raw:''}; DB.companies.push(cp); COMPS[name]=cp; }
+  cp.sector=$('#k_sector').value.trim()||'غير محدد';
+  cp.activity=$('#k_activity').value.trim();
+  cp.route=$('#k_route').value;
+  cp.why=$('#k_why').value.trim();
+  cp.conf='h'; cp.edited=true;
+  save(); syncCompany(cp); toast('تم حفظ التصنيف'); vCompany(encodeURIComponent(name));
+}
+
+/* ============ الفرص ============ */
+function oppCard(o){
+  const st=STAGE[o.stage]||STAGES[0];
+  const p=probOf(o);
+  return `<div class="opp" onclick="editOpp('${o.id}')">
+    <div class="row between">
+      <div style="min-width:0">
+        <div class="t">${o.demo?'<span class="pill w" style="font-size:10px">مثال</span> ':''}${esc(o.title)}</div>
+        <div class="m">${esc(o.company||'—')}${o.nextStep?' · '+esc(o.nextStep):''}</div>
+      </div>
+      <div style="text-align:left;flex:none"><div class="val">${moneyShort(+o.value||0)}</div><div class="m">${p}%</div></div>
+    </div>
+    <div class="row between" style="margin-top:5px">
+      <span class="pill" style="font-size:11px">${st.ar}</span>
+      ${o.nextDate?`<span class="tiny">${fmtD(o.nextDate)}</span>`:''}
+    </div>
+  </div>`;
+}
+function vPipeline(){
+  setTitle('الفرص وخط البيع',false);
+  const O=DB.opportunities||[];
+  const s=stats();
+  const hasDemo=O.some(o=>o.demo);
+  $('#app').innerHTML=`
+  ${hasDemo?`<div class="banner">في فرص معلَّمة «مثال» للتوضيح فقط. <button class="btn sm" onclick="removeDemo()">احذفها</button></div>`:''}
+  <div class="grid2">
+    <div class="kpi"><div class="v">${moneyShort(s.openValue)}</div><div class="l">قيمة الفرص المفتوحة</div></div>
+    <div class="kpi"><div class="v" style="color:var(--brand)">${moneyShort(s.weighted)}</div><div class="l">القيمة المرجّحة</div><div class="s">مجموع (القيمة × الاحتمال)</div></div>
+  </div>
+  <div class="row" style="margin:10px 0">
+    <button class="btn p" style="flex:1" onclick="editOpp('')">＋ فرصة جديدة</button>
+    <a class="btn" href="#/kpi">المؤشرات</a>
+  </div>
+  ${O.length?STAGES.map(st=>{
+    const list=O.filter(o=>o.stage===st.id);
+    const val=list.reduce((a,o)=>a+(+o.value||0),0);
+    const w=val*st.p/100;
+    return `<div class="stage">
+      <div class="sh"><span>${st.ar}</span><span class="st"><span dir="ltr">${list.length}</span> فرصة · ${moneyShort(val)} · مرجّح ${moneyShort(w)}</span></div>
+      ${list.length?list.map(oppCard).join(''):'<div class="tiny" style="margin-top:6px">لا فرص في هذه المرحلة</div>'}
+    </div>`;}).join('')
+   :`<div class="card empty"><div class="big">◈</div>لا فرص بعد. اضغط «فرصة جديدة» لتسجيل أول فرصة.<div class="tiny" style="margin-top:8px">أو <button class="btn sm" onclick="addDemo()">حمّل 6 فرص توضيحية</button> لرؤية الشاشات ممتلئة، وتُحذف بضغطة.</div></div>`}`;
+}
+function editOpp(id){
+  const o=id?DB.opportunities.find(x=>x.id===id):null;
+  const comps=DB.companies.map(c=>c.name).sort((a,b)=>a.localeCompare(b,'ar'));
+  openSheet(`<h3>${o?'تعديل فرصة':'فرصة جديدة'}</h3>
+    <label class="f">عنوان الفرصة</label><input type="text" id="o_title" value="${esc(o?o.title:'')}" placeholder="مثال: خزانات — شركة …">
+    <label class="f">الشركة</label>
+    <select id="o_company"><option value="">— بدون —</option>${comps.map(c=>`<option ${o&&o.company===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+    <label class="f">القيمة (ج.م)</label><input type="number" id="o_value" value="${o&&o.value!=null?o.value:''}" inputmode="numeric">
+    <label class="f">المرحلة</label>
+    <select id="o_stage">${STAGES.map(s=>`<option value="${s.id}" ${o&&o.stage===s.id?'selected':''}>${s.ar}</option>`).join('')}</select>
+    <label class="f">الاحتمال % (افتراضي حسب المرحلة)</label><input type="number" id="o_prob" min="0" max="100" value="${o&&o.prob!=null?o.prob:''}" placeholder="تلقائي">
+    <label class="f">الخطوة القادمة</label><input type="text" id="o_next" value="${esc(o?o.nextStep||'':'')}">
+    <label class="f">تاريخ الخطوة القادمة</label><input type="date" id="o_nextdate" value="${esc(o?o.nextDate||'':'')}">
+    <label class="f">ملاحظات</label><textarea id="o_notes" rows="2">${esc(o?o.notes||'':'')}</textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn p" style="flex:1" onclick="saveOpp('${id}')">حفظ</button>
+      ${o?`<button class="btn d" onclick="delOpp('${id}')">حذف</button>`:''}
+    </div>`);
+}
+function saveOpp(id){
+  const title=$('#o_title').value.trim();
+  if(!title){ toast('اكتب عنوان الفرصة'); return; }
+  const stage=$('#o_stage').value;
+  const value=$('#o_value').value===''?0:+$('#o_value').value;
+  const prob=$('#o_prob').value===''?null:+$('#o_prob').value;
+  let o=id?DB.opportunities.find(x=>x.id===id):null;
+  if(!o){ o={id:'O'+Date.now().toString(36),createdAt:todayISO(),history:[]}; DB.opportunities.push(o); }
+  Object.assign(o,{title:title,company:$('#o_company').value,value:value,stage:stage,prob:prob,
+    nextStep:$('#o_next').value.trim(),nextDate:$('#o_nextdate').value,notes:$('#o_notes').value.trim()});
+  o.history=o.history||[];
+  if(!o.history.length || o.history[o.history.length-1].stage!==stage) o.history.push({stage:stage,at:todayISO()});
+  if(stage==='won'||stage==='lost'){ if(!o.closedAt) o.closedAt=todayISO(); } else { o.closedAt=''; }
+  save(); syncOpp(o); closeSheet(); toast('تم حفظ الفرصة'); render();
+}
+function delOpp(id){
+  if(!confirm('حذف الفرصة نهائياً؟')) return;
+  DB.opportunities=DB.opportunities.filter(o=>o.id!==id);
+  save(); enqueue({t:'delopp',id:id}); closeSheet(); toast('تم الحذف'); render();
+}
+function addDemo(){
+  const base=[['مثال: توريد خزانات تخزين',1200000,'prop'],['مثال: أعمال ميكانيكية في موقع',3000000,'qual'],
+              ['مثال: صيانة سنوية',750000,'neg'],['مثال: حزمة كهروميكانيكية',5000000,'lead'],
+              ['مثال: توريد مضخات',400000,'won'],['مثال: عقد إطار',900000,'lost']];
+  const cos=DB.companies.filter(c=>c.n>1).slice(0,6).map(c=>c.name);
+  const made=[];
+  base.forEach((b,i)=>{
+    const o={id:'OD'+i,title:b[0],company:cos[i]||'',value:b[1],stage:b[2],prob:null,
+      createdAt:new Date(Date.now()-(30+i*12)*864e5).toISOString().slice(0,10),
+      closedAt:(b[2]==='won'||b[2]==='lost')?todayISO():'',
+      nextStep:'',nextDate:'',notes:'فرصة توضيحية — احذفها من زر الحذف',demo:true,
+      history:[{stage:'lead',at:new Date(Date.now()-(30+i*12)*864e5).toISOString().slice(0,10)},{stage:b[2],at:todayISO()}]};
+    DB.opportunities.push(o); made.push(o);
+  });
+  save(); enqueue({t:'bulk',table:'opportunities',rows:made.map(rowOpp)}); toast('أُضيفت فرص توضيحية'); render();
+}
+function removeDemo(){
+  DB.opportunities=DB.opportunities.filter(o=>!o.demo);
+  save(); enqueue({t:'deldemo'}); toast('حُذفت الفرص التوضيحية'); render();
+}
+
+/* ============ المؤشرات ============ */
+function vKpi(){
+  setTitle('مؤشرات الأداء',false);
+  const s=stats();
+  const bySector={};
+  (DB.opportunities||[]).forEach(o=>{ const cp=compOf(o.company); const k=cp.sector||'غير محدد';
+    bySector[k]=bySector[k]||{n:0,v:0,w:0}; bySector[k].n++; bySector[k].v+=(+o.value||0); bySector[k].w+=(+o.value||0)*(probOf(o)/100); });
+  const maxN=Math.max(1,...s.funnel.map(f=>f.n));
+  $('#app').innerHTML=`
+  <div class="grid2">
+    <div class="kpi"><div class="v">${s.open.length}</div><div class="l">فرصة مفتوحة</div></div>
+    <div class="kpi"><div class="v">${moneyShort(s.openValue)}</div><div class="l">قيمة الخط</div></div>
+    <div class="kpi"><div class="v" style="color:var(--brand)">${moneyShort(s.weighted)}</div><div class="l">القيمة المرجّحة</div></div>
+    <div class="kpi"><div class="v">${s.winRate==null?'—':Math.round(s.winRate)+'%'}</div><div class="l">معدل الفوز</div><div class="s">${s.closed?s.won.length+' من '+s.closed+' مغلقة':'لا فرص مغلقة بعد'}</div></div>
+    <div class="kpi"><div class="v">${s.avgDeal==null?'—':moneyShort(s.avgDeal)}</div><div class="l">متوسط حجم الصفقة</div><div class="s">${s.won.length?'من الفرص الفائزة':'لا فرص فائزة'}</div></div>
+    <div class="kpi"><div class="v">${s.avgCycle==null?'—':Math.round(s.avgCycle)+' يوم'}</div><div class="l">متوسط دورة البيع</div><div class="s">${s.avgCycle==null?'يُحسب عند الفوز':'من الإنشاء إلى الفوز'}</div></div>
+  </div>
+  <div class="hd"><h2>قمع البيع</h2><span class="c">حسب أقصى مرحلة وصلتها كل فرصة</span></div>
+  <div class="card">
+    ${s.funnel.map((f,i)=>`
+      <div style="margin-bottom:9px">
+        <div class="row between"><span style="font-size:13px">${f.ar}</span><span class="tiny">${f.n} · ${moneyShort(f.v)}</span></div>
+        <div class="bar" style="margin-top:3px"><i style="width:${Math.max(2,f.n/maxN*100)}%"></i></div>
+        ${i<5?`<div class="tiny" style="margin-top:2px">تحويل إلى «${STAGES[i+1].ar}»: ${s.conv[i].pct==null?'—':`<span dir="ltr">${Math.round(s.conv[i].pct)}%</span>`}${s.conv[i].a?` <span dir="ltr">(${s.conv[i].b}/${s.conv[i].a})</span>`:''}</div>`:''}
+      </div>`).join('')}
+  </div>
+  <div class="hd"><h2>حسب القطاع</h2></div>
+  <div class="card">
+    <table class="t"><thead><tr><th>القطاع</th><th>فرص</th><th>قيمة</th><th>مرجّح</th></tr></thead><tbody>
+    ${Object.entries(bySector).sort((a,b)=>b[1].v-a[1].v).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${moneyShort(v.v)}</td><td>${moneyShort(v.w)}</td></tr>`).join('')
+      ||'<tr><td colspan="4" class="muted">لا فرص بعد</td></tr>'}
+    </tbody></table>
+  </div>
+  <div class="hd"><h2>حالة البيانات</h2></div>
+  <div class="card">
+    <dl class="dl">
+      <dt>جهات الاتصال</dt><dd>${DB.contacts.length}</dd>
+      <dt>الشركات</dt><dd>${DB.companies.length}</dd>
+      <dt>شركات بعميل محتمل</dt><dd>${DB.companies.filter(c=>c.route==='client').length}</dd>
+      <dt>بيانات ناقصة</dt><dd>${s.missingData.length} سجل</dd>
+      <dt>متابعات مستحقة</dt><dd>${s.due.length}</dd>
+    </dl>
+  </div>`;
+}
+/* ============ المزيد ============ */
+function vMore(){
+  setTitle('المزيد والبيانات',false);
+  const s=stats();
+  const q=loadQueue().length;
+  const last=localStorage.getItem(LKEY);
+  $('#app').innerHTML=`
+  <div class="card">
+    <h3>الحساب</h3>
+    <div class="tiny">${esc(userEmail())}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm d" onclick="signOut()">تسجيل الخروج</button></div>
+  </div>
+  <div class="card">
+    <h3>المزامنة</h3>
+    <dl class="dl">
+      <dt>الحالة</dt><dd>${ONLINE?'متصل بالسيرفر':'محلي — آخر نسخة محفوظة على الجهاز'}</dd>
+      <dt>آخر تحديث</dt><dd><span dir="ltr">${last?new Date(last).toLocaleString('ar-EG'):'—'}</span></dd>
+      <dt>تعديلات مستنية الرفع</dt><dd>${q}</dd>
+      <dt>السجلات</dt><dd>${DB.contacts.length} جهة · ${DB.companies.length} شركة · ${DB.opportunities.length} فرصة</dd>
+    </dl>
+    <div class="row" style="margin-top:10px"><button class="btn p" onclick="syncNow()">مزامنة الآن</button></div>
+    <div class="tiny" style="margin-top:6px">البيانات على Supabase — كل تعديل بيترفع تلقائي، ولو النت قطع بيفضل محفوظ ويرفع أول ما يرجع.</div>
+  </div>
+  <div class="card">
+    <h3>نسخة احتياطية</h3>
+    <div class="row wrap" style="gap:8px">
+      <button class="btn" onclick="exportJSON()">تصدير JSON</button>
+      <label class="btn" style="cursor:pointer">استيراد ورفع JSON<input type="file" accept="application/json,.json" style="display:none" onchange="importJSON(this)"></label>
+      <button class="btn" onclick="exportCSV()">تصدير CSV</button>
+    </div>
+    <div class="tiny" style="margin-top:8px">الاستيراد بيرفع الملف لحسابك على السيرفر كمان، مش بيحفظه على الجهاز بس.</div>
+  </div>
+  <div class="card">
+    <h3>التنبيهات</h3>
+    <div class="tiny">تنبيه محلي لما تستحق متابعته اليوم، يظهر وأنت فاتح التطبيق أو مضيفه للشاشة الرئيسية.</div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" onclick="askNotify()" id="nbtn">تفعيل التنبيهات</button>
+      <button class="btn sm" onclick="checkDue(true)">اختبار التنبيه</button>
+    </div>
+    <div class="tiny" id="nstate" style="margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <h3>مراجعة البيانات</h3>
+    <div class="tiny">السجلات التي تحتاج قرارك أو فيها ملاحظة.</div>
+    <div class="row" style="margin-top:8px"><a class="btn sm" href="#/review">قائمة المراجعة (${s.missingData.length})</a></div>
+  </div>
+  <div class="card">
+    <h3>الفرص التوضيحية</h3>
+    <div class="tiny">فرص معلَّمة «مثال» لرؤية الشاشات ممتلئة، وتُحذف بضغطة.</div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn sm" onclick="addDemo()">إضافة</button>
+      <button class="btn sm" onclick="removeDemo()">حذف</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>الجهاز</h3>
+    <div class="row wrap" style="gap:8px">
+      <button class="btn sm" onclick="clearCache()">مسح النسخة المحلية</button>
+    </div>
+    <div class="tiny" style="margin-top:6px">مسح النسخة المحلية مش بيمسح حاجة من السيرفر.</div>
+  </div>`;
+  updateNState(); updateBadge();
+}
+async function syncNow(){
+  toast('بزامن…');
+  await flush();
+  await pull(false);
+  toast(ONLINE?'تمت المزامنة':'مفيش اتصال');
+}
+function clearCache(){
+  if(!confirm('مسح النسخة المحلية من هذا الجهاز؟ البيانات على السيرفر مش هتتأثر.')) return;
+  localStorage.removeItem(CKEY); DB.contacts=[]; DB.companies=[]; DB.opportunities=[]; index(); save();
+  toast('اتمسحت'); pull(false);
+}
+function updateNState(){
+  const el=$('#nstate'); if(!el) return;
+  if(!('Notification' in window)){ el.textContent='المتصفح لا يدعم التنبيهات.'; return; }
+  el.textContent='حالة الإذن: '+(Notification.permission==='granted'?'مفعّل':Notification.permission==='denied'?'مرفوض من إعدادات المتصفح':'غير مفعّل');
+  const b=$('#nbtn'); if(b) b.style.display=Notification.permission==='granted'?'none':'inline-flex';
+}
+function askNotify(){
+  if(!('Notification' in window)){ toast('المتصفح لا يدعم التنبيهات'); return; }
+  Notification.requestPermission().then(p=>{ updateNState(); toast(p==='granted'?'تم تفعيل التنبيهات':'لم يتم التفعيل'); checkDue(); });
+}
+function checkDue(manual){
+  const due=DB.contacts.filter(c=>c.followUp&&c.followUp<=todayISO());
+  if(manual){ toast(due.length?('مستحق الآن: '+due.length):'لا متابعات مستحقة'); }
+  if(!due.length) return;
+  if(!('Notification' in window)||Notification.permission!=='granted') return;
+  const today=todayISO(); const seen=(DB.notified&&DB.notified[today])||[];
+  const fresh=due.filter(c=>!seen.includes(c.id));
+  if(!fresh.length) return;
+  const body=fresh.slice(0,3).map(c=>c.name+' — '+c.company).join('، ')+(fresh.length>3?` و${fresh.length-3} غيرها`:'');
+  try{ new Notification('متابعات مستحقة ('+fresh.length+')',{body,tag:'bdcrm-'+today}); }catch(e){}
+  DB.notified=Object.assign({},DB.notified,{[today]:seen.concat(fresh.map(c=>c.id))}); save();
+}
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='bd-crm-'+todayISO()+'.json'; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); toast('تم تنزيل النسخة');
+}
+function exportCSV(){
+  const cols=['id','name','company','title','phone1','phone2','email','followUp','notes'];
+  const rows=[cols.join(',')].concat(DB.contacts.map(c=>cols.map(k=>'"'+String(c[k]==null?'':c[k]).replace(/"/g,'""')+'"').join(',')));
+  const blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='bd-crm-contacts-'+todayISO()+'.csv';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500); toast('تم تنزيل CSV');
+}
+function copyAllJSON(){
+  const txt=JSON.stringify({contacts:DB.contacts,companies:DB.companies,opportunities:DB.opportunities});
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(()=>toast('تم نسخ البيانات'),()=>fallbackCopy(txt)); }
+  else fallbackCopy(txt);
+}
+function fallbackCopy(txt){
+  const t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select();
+  try{ document.execCommand('copy'); toast('تم النسخ'); }catch(e){ toast('تعذّر النسخ'); }
+  t.remove();
+}
+function togglePaste(){ const b=$('#pastebox'); if(b) b.style.display = b.style.display==='none'?'block':'none'; }
+function importFromText(){
+  const txt=($('#pastetxt')||{}).value||'';
+  try{
+    const d=JSON.parse(txt);
+    if(!d||!Array.isArray(d.contacts)) throw new Error('bad');
+    if(!confirm('رفع '+d.contacts.length+' سجل إلى حسابك؟')) return;
+    DB.contacts=d.contacts; DB.companies=d.companies||[]; DB.opportunities=d.opportunities||[];
+    index(); save(); uploadAll('جارٍ الرفع…');
+  }catch(e){ toast('النص غير صالح'); }
+}
+
+/* ============ المراجعة ============ */
+function vReview(){
+  setTitle('قائمة المراجعة',true);
+  const bad=DB.contacts.filter(c=>c.flags&&c.flags.includes('email_invalid'));
+  const noMail=DB.contacts.filter(c=>c.flags&&c.flags.includes('no_email'));
+  const foreign=DB.contacts.filter(c=>c.flags&&c.flags.includes('phone_foreign_format'));
+  const dups=DB.contacts.filter(c=>c.dupOf);
+  const unv=DB.companies.filter(c=>c.conf==='u');
+  const sec=(t,arr,render,open)=>`<details class="card" ${open?'open':''} style="padding:10px 13px">
+    <summary>${t} <span class="pill" style="margin-inline-start:6px">${arr.length}</span></summary>
+    <div style="margin-top:8px">${arr.length?arr.map(render).join(''):'<div class="tiny">لا شيء</div>'}</div></details>`;
+  $('#app').innerHTML=`
+  <div class="card"><div class="tiny">دي القوائم اللي محتاجة قرارك أو انتباهك. مفيش حاجة اتحذفت: كل تعديل محفوظ ومعاه القيمة الأصلية في الملف.</div></div>
+  ${sec('إيميلات غير صالحة',bad,c=>`<a class="item" href="#/contact/${c.id}"><div class="n">${esc(c.name)}</div><div class="m">${esc(c.company)} · «<span dir="ltr">${esc(c.emailRaw||c.email)}</span>»</div></a>`,true)}
+  ${sec('سجلات مكررة',dups,c=>`<a class="item" href="#/contact/${c.id}"><div class="n">${esc(c.name)}</div><div class="m">${esc(c.company)} · ${esc(c.title||'—')} · <span dir="ltr">${esc(c.email||'—')}</span> · <span class="tiny" dir="ltr">${esc(c.id)}</span></div></a>`,true)}
+  ${sec('شركات تحتاج تحقق',unv,c=>`<a class="item" href="#/company/${encodeURIComponent(c.name)}"><div class="n">${esc(c.name)}</div><div class="m">${c.n} جهة · ${esc(c.domain||'بلا نطاق')}</div></a>`)}
+  ${sec('بدون إيميل (كان «-»)',noMail,c=>`<a class="item" href="#/contact/${c.id}"><div class="n">${esc(c.name)}</div><div class="m">${esc(c.company)} · ${esc(c.title||'—')}</div></a>`)}
+  ${sec('أرقام بتنسيق دولي كما هي في الملف',foreign,c=>`<a class="item" href="#/contact/${c.id}"><div class="n">${esc(c.name)}</div><div class="m">${esc(c.company)} · <span dir="ltr">${esc(c.phone1)}</span></div></a>`)}`;
+}
+
+/* ============ ورقة سفلية ============ */
+function openSheet(html){ $('#panel').innerHTML=html; $('#sheet').classList.add('on'); }
+function closeSheet(){ $('#sheet').classList.remove('on'); }
+$('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
+
+/* ============ الإقلاع ============ */
+const SW_ON = false;
+if(SW_ON && 'serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; toast('يمكنك تثبيت التطبيق من قائمة المتصفح'); });
+boot();
+</script>
+</body>
+</html>
