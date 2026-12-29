@@ -35,18 +35,24 @@
   h1{font-size:.98rem;margin:0;color:#fff;font-weight:800}
   .sub{color:#9FB2CC;font-size:.78rem;margin-top:2px}
   .spacer{flex:1}
-  #userBox{color:#C9D6E8;font-size:.78rem;font-family:var(--mono);direction:ltr}
+  .stat-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    color:#C9D6E8;font-size:.74rem;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap}
+  .stat-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+  #userBox{color:#C9D6E8;font-size:.74rem;font-family:var(--mono);direction:ltr}
   header button{background:transparent;border:1px solid rgba(255,255,255,.28);color:#fff}
   header button:hover{border-color:var(--teal);color:var(--teal)}
 
   main{width:100%;max-width:1100px;margin:20px auto 56px;padding:0 16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(11,31,58,.04)}
+  .card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .card-title{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:800;color:var(--navy)}
   label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:5px;letter-spacing:.01em}
   input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.92rem;background:#fff;color:var(--text)}
   input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,194,184,.16)}
   textarea{min-height:84px;resize:vertical}
   .row{display:grid;gap:12px}
   .row.c3{grid-template-columns:2fr 1fr 1fr}
+  @media (max-width:520px){ .row.c3{grid-template-columns:1fr 1fr} .row.c3 > div:nth-child(3){grid-column:1 / -1} }
   .row.c2{grid-template-columns:1fr 1fr}
   button{font-family:inherit;font-size:.88rem;font-weight:700;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text);padding:9px 15px;cursor:pointer;transition:.15s}
   button:hover{border-color:var(--teal)}
@@ -54,9 +60,22 @@
   button.primary:hover{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
   button.primary:disabled{opacity:.5;cursor:not-allowed}
   button.ghost{background:transparent}
-  .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-  .tabs button{border-radius:999px;padding:8px 18px}
-  .tabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* ---------- examples + chips ---------- */
+  .example-row{display:flex;gap:8px;flex-wrap:wrap}
+  .example-row button{font-size:.82rem;padding:8px 13px;background:#F7F9FC}
+  .quick-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .quick-chips .chip-btn{font-size:.76rem;padding:6px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);border-color:transparent}
+  .quick-chips .chip-btn:hover{background:var(--teal);color:#04262B}
+  .search-bar-wrap{display:flex;gap:8px;align-items:stretch}
+  .search-bar-wrap input{flex:1}
+
+  /* ---------- segments ---------- */
+  .segments-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .seg-box{flex:1;min-width:74px;background:#F2F6FB;border:1px solid var(--line);border-radius:10px;padding:9px 6px;text-align:center}
+  .seg-box.on{background:var(--teal-soft);border-color:var(--teal)}
+  .seg-digits{font-family:var(--mono);font-size:1.22rem;font-weight:800;color:var(--navy);direction:ltr;line-height:1.1}
+  .seg-label{font-size:.66rem;color:var(--muted);font-weight:700;margin-top:3px}
 
   .table-wrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden}
   table{width:100%;min-width:720px;border-collapse:collapse;font-size:.84rem}
@@ -74,7 +93,8 @@
   .hidden{display:none!important}
   .login{max-width:430px;margin:7vh auto;border-top:3px solid var(--teal)}
   .kv{font-size:.78rem;color:var(--muted)}
-  .out-code{font-family:var(--mono);font-size:1.6rem;font-weight:800;direction:ltr;color:var(--navy)}
+  .out-code{font-family:var(--mono);font-size:1.7rem;font-weight:800;direction:ltr;color:var(--navy)}
+  .readonly{background:#F2F6FB;color:var(--muted);font-family:var(--mono);direction:ltr}
   footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.75rem;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
   footer .brandline{font-family:'Orbitron','Segoe UI',sans-serif;font-weight:700;letter-spacing:.06em;color:var(--navy)}
 </style>
@@ -89,10 +109,11 @@
     </div>
   </a>
   <div class="titles">
-    <h1>Material Coding — MESC 9</h1>
-    <div class="sub">نظام تكويد الخامات والمواد — الكتالوج والقواعد على السيرفر</div>
+    <h1>نظام تكويد الخامات والمواد الموحد — MESC 9</h1>
+    <div class="sub">الكتالوج وقواعد التكويد على السيرفر — الصفحة دي شاشة فقط</div>
   </div>
   <div class="spacer"></div>
+  <div class="stat-pill"><span class="stat-dot"></span><span id="statPill">الكتالوج على السيرفر</span></div>
   <div id="userBox" class="hidden"></div>
   <button id="logoutBtn" class="hidden">خروج</button>
 </header>
@@ -114,8 +135,8 @@
       <a href="#" id="firstTimeLink" style="color:var(--teal-dark);font-weight:600">أول مرة تدخل أو نسيت الباسورد؟</a>
     </div>
     <div id="setupPanel" class="hidden" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px">
-      <div class="hint" style="margin-bottom:10px">الكود بيوصلك على إيميلك من إدارة النظام، وبيشتغل مرة واحدة وبيخلص بعد ساعة. اكتبه تحت مع الباسورد الجديد اللي تختاره.</div>
-      <div class="row" style="margin-bottom:12px">
+      <div class="hint" id="setupIntro" style="margin-bottom:10px">الكود بيوصلك على إيميلك من إدارة النظام، وبيشتغل مرة واحدة وبيخلص بعد ساعة. اكتبه تحت مع الباسورد الجديد اللي تختاره.</div>
+      <div class="row" id="setupCodeWrap" style="margin-bottom:12px">
         <div><label for="codeInput">الكود اللي في الإيميل</label><input id="codeInput" inputmode="numeric" autocomplete="one-time-code" dir="ltr" placeholder="12345678"></div>
       </div>
       <div class="row" style="margin-bottom:12px">
@@ -129,75 +150,155 @@
 
   <!-- ---------------- app ---------------- -->
   <section id="appCard" class="hidden">
-    <div class="tabs">
-      <button id="tabSingle" class="active">صنف واحد</button>
-      <button id="tabBatch">لصق دفعة</button>
-      <button id="tabResults">النتائج (<span id="resultCount">0</span>)</button>
-    </div>
 
-    <div id="paneSingle" class="card">
-      <div class="row" style="margin-bottom:12px">
+    <!-- 1. examples -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span>أمثلة جاهزة — اضغط على مثال يشبه اللي بتكتبه</span></div>
+      </div>
+      <div class="example-row" id="exampleRow">
+        <button data-desc="أسمنت 42.5N معبأ 50 كجم">أسمنت 42.5N معبأ 50 كجم</button>
+        <button data-desc="أسمنت 42.5N سايب">أسمنت 42.5N سايب</button>
+        <button data-desc="سن 1 — 10-20 مم مغسول">سن 1 — 10-20 مم مغسول</button>
+        <button data-desc="سن 1 — 10-20 مم غير مغسول">سن 1 — 10-20 مم غير مغسول</button>
+        <button data-desc="رمل خشن 0-5 مم">رمل خشن 0-5 مم</button>
+        <button data-desc="حديد Grade 40 — 16 مم">حديد Grade 40 — 16 مم</button>
+        <button data-desc="بلوك 20×20×40">بلوك 20×20×40</button>
+      </div>
+      <div class="hint">المثال بيملا خانة الوصف تحت، وبعدها تكمل المقاس وClass لو محتاج.</div>
+    </section>
+
+    <!-- 2. smart search = where the description goes -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span>وصف الصنف — اكتبه زي ما هو مكتوب في أمر الشراء</span>
+          <span class="chip" id="catalogBadge">— كود</span>
+        </div>
+      </div>
+      <div class="search-bar-wrap">
+        <input type="text" id="desc" class="search-input" placeholder="مثال: VALVES, GATE, CS, FLG, BS 5351, TRIM 316, 2&quot; — أو كود الصنف 772000">
+        <button class="btn" id="clearSearchBtn" type="button">مسح</button>
+      </div>
+      <div class="quick-chips" id="quickChips">
+        <span style="font-size:.76rem;font-weight:800;color:var(--muted);align-self:center;">وصول سريع:</span>
+        <button class="chip-btn" data-hint="VALVES">77 البلوف والمحابس</button>
+        <button class="chip-btn" data-hint="FLANGE">76 الوصلات والفلانشات</button>
+        <button class="chip-btn" data-hint="PIPE">74 المواسير</button>
+        <button class="chip-btn" data-hint="STEEL PLATE">78 المعادن والألواح</button>
+        <button class="chip-btn" data-hint="CABLE">68 الكابلات والأسلاك</button>
+        <button class="chip-btn" data-hint="CEMENT">61 الإنشاءات</button>
+      </div>
+      <div class="hint">الوصف بيتحول لكود على السيرفر. الكتالوج والقواعد مش موجودين في الصفحة.</div>
+    </section>
+
+    <!-- 3. wizard -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span>معالج التكويد الهرمي (تضييق الاختيارات حتى الكود النهائي)</span></div>
+        <button class="btn" id="resetBtn" type="button">↺ إعادة ضبط</button>
+      </div>
+
+      <div class="segments-bar">
+        <div class="seg-box" id="segBox1"><div class="seg-digits" id="seg1">--</div><div class="seg-label">1. العائلة الرئيسية</div></div>
+        <div class="seg-box" id="segBox2"><div class="seg-digits" id="seg2">--</div><div class="seg-label">2. العائلة الفرعية</div></div>
+        <div class="seg-box" id="segBox3"><div class="seg-digits" id="seg3">--</div><div class="seg-label">3. الصنف الفرعي</div></div>
+        <div class="seg-box" id="segBox4"><div class="seg-digits" id="seg4">---</div><div class="seg-label">4. المقاس / التسلسل</div></div>
+      </div>
+
+      <div class="row c2" style="margin-bottom:12px">
         <div>
-          <label for="desc">وصف الصنف</label>
-          <textarea id="desc" placeholder="مثال: VALVES, GATE, CS, FLG, BS 5351, TRIM 316, 2&quot;"></textarea>
+          <label>1 العائلة الرئيسية (MESC Main Group — 2 Digits)</label>
+          <input id="mgText" class="readonly" readonly value="—">
+        </div>
+        <div>
+          <label>2 العائلة الفرعية (MESC Sub-Group — 4 Digits)</label>
+          <input id="sgText" class="readonly" readonly value="—">
+        </div>
+      </div>
+      <div class="row c2" style="margin-bottom:12px">
+        <div>
+          <label>3 المواصفة القياسية / الصنف الفرعي (MESC 6-Digit Base)</label>
+          <input id="baseText" class="readonly" readonly value="—">
+        </div>
+        <div>
+          <label>4 المواصفة / المقاس / التسلسل (الخانات 7–9)</label>
+          <input id="size" placeholder='مثال: 2" أو DN50 أو 16 MM'>
         </div>
       </div>
       <div class="row c3" style="margin-bottom:12px">
-        <div><label for="size">المقاس / المواصفة (اختياري)</label><input id="size" placeholder="2&quot; أو DN 50 أو M16 أو 3/4 x 1/2"></div>
-        <div><label for="klass">Class (اختياري)</label><input id="klass" placeholder="CLASS 150"></div>
-        <div><label for="serial">رقم تسلسلي (اختياري)</label><input id="serial" placeholder="001" dir="ltr"></div>
-      </div>
-      <div class="row c2" style="margin-bottom:14px">
-        <div><label for="facing">Facing (بلوف وفلانجات)</label><select id="facing"><option value="">—</option><option>RF</option><option>FF</option><option>RTJ</option></select></div>
-        <div><label for="schedule">Schedule (بلوف وفلانجات)</label><select id="schedule"><option value="">—</option><option>SCH 10</option><option>SCH 20</option><option>SCH 40</option><option>SCH 80</option><option>SCH 120</option><option>SCH 160</option><option>STD</option><option>XS</option><option>XXS</option></select></div>
-      </div>
-      <button id="codeBtn" class="primary">احسب الكود</button>
-      <div id="singleAlert" class="alert err"></div>
-      <div id="singleOut" class="hidden" style="margin-top:14px">
-        <div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap">
-          <div class="out-code" id="outCode">—</div>
-          <span id="outStatus" class="chip ok">جاهز</span>
+        <div><label>رقم تسلسلي (اختياري)</label><input id="serial" placeholder="001"></div>
+        <div><label>Class (اختياري)</label><input id="klass" placeholder="CLASS 150"></div>
+        <div><label>Facing (بلوف وفلانجات)</label>
+          <select id="facing"><option value="">—</option></select>
         </div>
-        <div style="margin-top:10px;font-weight:700" id="outName"></div>
-        <div style="margin-top:2px;color:var(--muted)" id="outAr"></div>
-        <div class="kv" style="margin-top:10px" id="outMeta"></div>
-        <div id="outWarn" class="alert" style="background:var(--warn-soft);color:var(--warn)"></div>
-        <div style="margin-top:12px"><button id="addBtn" class="ghost">أضف للنتائج</button></div>
       </div>
-    </div>
+      <div class="row c2" style="margin-bottom:16px">
+        <div><label>Schedule (بلوف وفلانجات)</label>
+          <select id="schedule"><option value="">—</option></select>
+        </div>
+        <div><label>وحدة القياس في Odoo</label><input id="uomText" class="readonly" readonly value="—"></div>
+      </div>
 
-    <div id="paneBatch" class="card hidden">
-      <label for="batch">كل سطر صنف — الصيغة: الوصف | المقاس | الكلاس (اللي بعد الأول اختياري)</label>
-      <textarea id="batch" style="min-height:150px" placeholder="VALVES, GATE, CS, FLG, BS 5351, TRIM 316 | 2&quot; | CLASS 150&#10;CEMENT PORTLAND ASTM C150 | CEM I 42.5N · 50 KG BAG&#10;BOLTS, HEX HEAD, CS BLACK, WITH NUTS | M16"></textarea>
-      <div class="hint">حد أقصى 200 سطر في المرة. أي سطر مش هيتحسب هيظهر في النتائج بحالته وسببه.</div>
-      <div style="margin-top:12px"><button id="batchBtn" class="primary">احسب الدفعة</button></div>
-      <div id="batchAlert" class="alert err"></div>
-    </div>
+      <button id="codeBtn" class="primary" style="width:100%;padding:12px">احسب الكود</button>
+      <div id="singleAlert" class="alert err"></div>
 
-    <div id="paneResults" class="card hidden">
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap">
-        <button id="exportBtn" class="primary">تصدير Excel لأودو</button>
-        <button id="clearBtn" class="ghost">تفريغ</button>
-        <span class="kv" id="exportHint"></span>
+      <div id="singleOut" class="hidden" style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <span id="outStatus" class="chip">—</span>
+          <span id="outCode" class="out-code">—</span>
+          <button class="btn" id="copyCodeBtn" type="button" style="font-size:.76rem;padding:6px 11px">نسخ الكود</button>
+        </div>
+        <div id="outName" style="font-weight:800;font-size:.92rem;margin-bottom:4px"></div>
+        <div id="outAr" style="color:var(--muted);font-size:.84rem;margin-bottom:6px"></div>
+        <div id="outMeta" class="kv"></div>
+        <div id="outWarn" class="alert warn"></div>
+        <button id="addBtn" class="primary" style="width:100%;margin-top:12px">أضف للنتائج</button>
+      </div>
+
+      <details style="margin-top:16px">
+        <summary style="cursor:pointer;font-size:.84rem;font-weight:700;color:var(--muted)">لصق دفعة أصناف (اختياري)</summary>
+        <div style="margin-top:10px">
+          <label for="batch">كل سطر صنف واحد</label>
+          <textarea id="batch" placeholder="VALVES, GATE, CS, FLG, BS 5351, TRIM 316, 2&quot;&#10;CEMENT PORTLAND ASTM C150&#10;..."></textarea>
+          <button id="batchBtn" class="primary" style="width:100%;margin-top:10px">احسب الدفعة</button>
+          <div id="batchAlert" class="alert err"></div>
+          <div class="hint">حد أقصى 200 سطر في المرة.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. the log -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span>السجل — الأصناف المكوّدة في الجلسة (<span id="resultCount">0</span>)</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="exportBtn" class="primary" type="button">تصدير Excel لأودو</button>
+          <button id="clearBtn" type="button">تفريغ</button>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr>
-            <th>الكود</th><th>الاسم الإنجليزي</th><th>الاسم العربي</th><th>المقاس</th><th>Class</th><th>الوحدة</th><th></th>
-          </tr></thead>
+          <thead>
+            <tr>
+              <th>الكود</th><th>الاسم الإنجليزي</th><th>الاسم العربي</th><th>Class</th><th>المقاس</th><th>الوحدة</th><th></th>
+            </tr>
+          </thead>
           <tbody id="resultsBody"></tbody>
         </table>
       </div>
-      <div id="emptyResults" class="hint">مفيش نتائج لسه.</div>
-    </div>
+      <div id="emptyResults" class="hint">مفيش أصناف لسه — كوّد صنف وأضفه هنا.</div>
+      <div id="exportHint" class="hint"></div>
+    </section>
+
   </section>
 </main>
 
 <footer>
-  <div class="brandline">OPS-LABS</div>
-  <div>الصفحة دي ملهاش نسخة من الكتالوج ولا من قواعد التكويد — كل حساب كود بيتم على السيرفر.</div>
+  <span>الصفحة دي ملهاش نسخة من الكتالوج ولا من قواعد التكويد — كل حساب بيتم على السيرفر.</span>
+  <span class="brandline">OPS-LABS</span>
 </footer>
-<!-- config injected by the server -->
+
 <script>(() => {
   // web/xlsx.mjs
   var CRC_TABLE = (() => {
@@ -463,10 +564,25 @@
     if ($("schedule").value) o.schedule = $("schedule").value;
     return o;
   }
+  function paintSegments(raw) {
+    const d = String(raw || "").replace(/\D/g, "");
+    const parts = [d.slice(0, 2), d.slice(2, 4), d.slice(4, 6), d.slice(6, 9)];
+    ["seg1", "seg2", "seg3", "seg4"].forEach((id, i) => {
+      const el = $(id);
+      if (el) el.textContent = parts[i] ? parts[i] : i === 3 ? "---" : "--";
+      const box = $("segBox" + (i + 1));
+      if (box) box.classList.toggle("on", !!parts[i]);
+    });
+    if ($("mgText")) $("mgText").value = parts[0] ? parts[0] : "\u2014";
+    if ($("sgText")) $("sgText").value = parts[0] && parts[1] ? parts[0] + parts[1] : "\u2014";
+    if ($("baseText")) $("baseText").value = d ? d.slice(0, 6) : "\u2014";
+  }
   function renderSingle(r) {
     state.lastSingle = r;
     $("singleOut").classList.remove("hidden");
     $("outCode").textContent = r.code.raw || "\u2014";
+    paintSegments(r.code.raw);
+    if ($("uomText")) $("uomText").value = r.uom ? r.uom + (r.uom_odoo ? " (" + r.uom_odoo + ")" : "") : "\u2014";
     const st = $("outStatus");
     if (r.status === "ok") {
       st.className = "chip ok";
@@ -541,7 +657,8 @@
       alertBox($("setupAlert"), "\u0627\u0643\u062A\u0628 \u0627\u0644\u0625\u064A\u0645\u064A\u0644 \u0627\u0644\u0623\u0648\u0644.");
       return;
     }
-    if (!token) {
+    const fromLink = $("setPasswordBtn").dataset.fromLink === "1";
+    if (!token && !fromLink) {
       alertBox($("setupAlert"), "\u0627\u0643\u062A\u0628 \u0627\u0644\u0643\u0648\u062F \u0627\u0644\u0644\u064A \u0648\u0635\u0644\u0643.");
       return;
     }
@@ -551,7 +668,12 @@
     }
     $("setPasswordBtn").disabled = true;
     try {
-      const session = await authPost("/verify", { type: "recovery", email, token });
+      let session;
+      if ($("setPasswordBtn").dataset.fromLink === "1" && state.token) {
+        session = { access_token: state.token, expires_in: 3600 };
+      } else {
+        session = await authPost("/verify", { type: "recovery", email, token });
+      }
       await authPost("/user", { password: pw }, session.access_token);
       session.expires_at = Date.now() + (session.expires_in ? session.expires_in * 1e3 : 3600 * 1e3);
       saveSession(session);
@@ -616,7 +738,6 @@
         all.push(...body.results || []);
       }
       addResults(all);
-      showTab("results");
     } catch (e) {
       alertBox($("batchAlert"), e.message);
     } finally {
@@ -629,7 +750,6 @@
       state.results.push(r);
     }
     renderResults();
-    showTab("results");
   }
   function renderResults() {
     const tb = $("resultsBody");
@@ -707,26 +827,70 @@
     state.results = [];
     renderResults();
   });
-  function showTab(name) {
-    for (const [id, pane] of [["tabSingle", "paneSingle"], ["tabBatch", "paneBatch"], ["tabResults", "paneResults"]]) {
-      $(id).classList.toggle("active", id === "tab" + name[0].toUpperCase() + name.slice(1));
-      $(pane).classList.toggle("hidden", pane !== "pane" + name[0].toUpperCase() + name.slice(1));
-    }
-  }
-  $("tabSingle").addEventListener("click", () => showTab("single"));
-  $("tabBatch").addEventListener("click", () => showTab("batch"));
-  $("tabResults").addEventListener("click", () => showTab("results"));
   async function refreshMeta() {
     try {
       const body = await api("", { method: "GET" });
       state.columns = body.export_columns;
       const c = body.catalogue || {};
-      $("userBox").textContent = (state.email || "\u0645\u0633\u062A\u062E\u062F\u0645") + " \u2014 " + (c.items || 0).toLocaleString("en-US") + " \u0643\u0648\u062F";
+      $("userBox").textContent = state.email || "\u0645\u0633\u062A\u062E\u062F\u0645";
+      if ($("statPill")) $("statPill").textContent = (c.items || 0).toLocaleString("en-US") + " \u0643\u0648\u062F \u0639\u0644\u0649 \u0627\u0644\u0633\u064A\u0631\u0641\u0631";
+      if ($("catalogBadge")) $("catalogBadge").textContent = (c.items || 0).toLocaleString("en-US") + " \u0643\u0648\u062F";
     } catch (e) {
       console.warn(e);
     }
   }
+  function sessionFromHash() {
+    const raw = String(location.hash || "").replace(/^#/, "");
+    if (raw.indexOf("access_token=") < 0) return null;
+    const p = new URLSearchParams(raw);
+    const access = p.get("access_token");
+    if (!access) return null;
+    const s = {
+      access_token: access,
+      refresh_token: p.get("refresh_token") || "",
+      expires_in: Number(p.get("expires_in") || 3600),
+      type: p.get("type") || "",
+      user: null
+    };
+    try {
+      history.replaceState(null, "", location.pathname + location.search);
+    } catch {
+      location.hash = "";
+    }
+    return s;
+  }
+  async function emailOfSession(token) {
+    try {
+      const res = await fetch(AUTH + "/user", { headers: { apikey: CFG.supabaseAnonKey || "", Authorization: "Bearer " + token } });
+      if (!res.ok) return "";
+      const u = await res.json();
+      return u.email || "";
+    } catch {
+      return "";
+    }
+  }
   (async function boot() {
+    const fromLink = sessionFromHash();
+    if (fromLink) {
+      state.token = fromLink.access_token;
+      state.email = await emailOfSession(fromLink.access_token);
+      if (fromLink.type === "recovery" || fromLink.type === "invite" || fromLink.type === "signup") {
+        $("email").value = state.email || "";
+        $("email").readOnly = true;
+        $("setupPanel").classList.remove("hidden");
+        if ($("setupCodeWrap")) $("setupCodeWrap").classList.add("hidden");
+        if ($("setupIntro")) $("setupIntro").textContent = "\u0627\u0644\u0644\u064A\u0646\u0643 \u0641\u062A\u062D \u0627\u0644\u062C\u0644\u0633\u0629. \u0627\u062E\u062A\u0627\u0631 \u0628\u0627\u0633\u0648\u0631\u062F \u062C\u062F\u064A\u062F \u0648\u062E\u0644\u0627\u0635.";
+        if ($("setPasswordBtn")) {
+          $("setPasswordBtn").textContent = "\u0627\u062D\u0641\u0638 \u0627\u0644\u0628\u0627\u0633\u0648\u0631\u062F";
+          $("setPasswordBtn").dataset.fromLink = "1";
+        }
+        return;
+      }
+      saveSession({ access_token: fromLink.access_token, refresh_token: fromLink.refresh_token, expires_in: fromLink.expires_in, user: { email: state.email } });
+      showApp();
+      await refreshMeta();
+      return;
+    }
     const s = loadSession();
     if (s) {
       state.token = s.access_token;
@@ -736,6 +900,59 @@
     }
     renderResults();
   })();
+  function runCode() {
+    if ($("codeBtn")) $("codeBtn").click();
+  }
+  document.querySelectorAll("#exampleRow button, #quickChips .chip-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      const text = b.dataset.desc || b.dataset.hint || b.textContent.trim();
+      $("desc").value = text;
+      $("desc").focus();
+      runCode();
+    });
+  });
+  function clearWizard() {
+    if ($("singleOut")) $("singleOut").classList.add("hidden");
+    paintSegments("");
+    ["mgText", "sgText", "baseText", "uomText"].forEach((id) => {
+      if ($(id)) $(id).value = "\u2014";
+    });
+  }
+  if ($("clearSearchBtn")) {
+    $("clearSearchBtn").addEventListener("click", () => {
+      $("desc").value = "";
+      $("desc").focus();
+      clearWizard();
+    });
+  }
+  if ($("resetBtn")) {
+    $("resetBtn").addEventListener("click", () => {
+      ["desc", "size", "serial", "klass", "facing", "schedule"].forEach((id) => {
+        if ($(id)) $(id).value = "";
+      });
+      clearWizard();
+    });
+  }
+  if ($("copyCodeBtn")) {
+    $("copyCodeBtn").addEventListener("click", async () => {
+      const raw = state.lastSingle && state.lastSingle.code ? state.lastSingle.code.raw : "";
+      if (!raw) return;
+      try {
+        await navigator.clipboard.writeText(raw);
+        $("copyCodeBtn").textContent = "\u0627\u062A\u0646\u0633\u062E \u2713";
+        setTimeout(() => {
+          $("copyCodeBtn").textContent = "\u0646\u0633\u062E \u0627\u0644\u0643\u0648\u062F";
+        }, 1500);
+      } catch (e) {
+        const el = $("outCode");
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(r);
+      }
+    });
+  }
   window.__mesc = { parseBatch, singleInput, state, renderSingle, addResults, odooRows };
 })();
 </script>
